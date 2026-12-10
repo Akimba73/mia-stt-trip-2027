@@ -1,0 +1,4394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Miami &amp; St. Thomas Trip Tracker (Beta) — May 2027</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (LIGHT / DARK)
+       ========================================================================== */
+    :root {
+      --bg-app: #E8F6FC;
+      --bg-ambient-grad: linear-gradient(125deg, #FEF9C3 0%, #E0F2FE 45%, #CCFBF1 78%, #FFEDD5 100%);
+      --bg-surface: rgba(255, 255, 255, 0.78);
+      --bg-surface-subtle: rgba(241, 245, 249, 0.74);
+      --bg-surface-hover: #E8EEF5;
+      --bg-input: rgba(255, 255, 255, 0.94);
+      --bg-header: rgba(255, 255, 255, 0.80);
+
+      /* Light Frosted Hero Card */
+      --bg-hero: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(239, 246, 255, 0.82) 100%);
+      --hero-border: rgba(15, 23, 42, 0.18);
+      --hero-tag-bg: #EFF6FF;
+      --hero-tag-text: #1D4ED8;
+      --hero-tag-border: #93C5FD;
+      --hero-btn-primary-bg: #2563EB;
+      --hero-btn-primary-text: #FFFFFF;
+      --hero-btn-sec-bg: rgba(255, 255, 255, 0.86);
+      --hero-btn-sec-text: #0F172A;
+      --hero-btn-sec-border: rgba(15, 23, 42, 0.22);
+      --hero-btn-sec-hover: #FFFFFF;
+
+      /* Livelier Sunny Beach Lava-Lamp Orbs (Light Mode) */
+      --orb-1: rgba(250, 204, 21, 0.66);   /* Bright Miami Sun */
+      --orb-2: rgba(14, 165, 233, 0.56);   /* Vivid Caribbean Sky & Sea */
+      --orb-3: rgba(20, 184, 166, 0.54);   /* Tropical Turquoise Reef */
+      --orb-4: rgba(251, 146, 60, 0.52);   /* Warm Sunset Peach / Coral */
+      --orb-5: rgba(244, 114, 182, 0.34);  /* Soft Tropical Hibiscus Pink */
+      --orb-blend: multiply;
+      --beta-bg: #EFF6FF;
+      --beta-text: #1D4ED8;
+      --beta-border: #93C5FD;
+
+      /* Stronger Light Mode Outlines */
+      --border-card: rgba(15, 23, 42, 0.18);
+      --border-subtle: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(15, 23, 42, 0.24);
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --text-on-hero: #0F172A;
+      --text-on-hero-muted: #475569;
+
+      /* Traveler & Category Accents */
+      --accent-aki: #2563EB;
+      --accent-aki-soft: #EFF6FF;
+      --accent-aki-border: #93C5FD;
+
+      --accent-mum: #059669;
+      --accent-mum-soft: #ECFDF5;
+      --accent-mum-border: #6EE7B7;
+
+      --accent-tory: #EA580C;
+      --accent-tory-soft: #FFF7ED;
+      --accent-tory-border: #FDBA74;
+
+      --accent-stay: #DB2777;
+      --accent-stay-text: #BE185D;
+      --accent-stay-on: #FFFFFF;
+      --accent-stay-soft: #FCE7F3;
+      --accent-stay-border: #F472B6;
+
+      /* Status Banners */
+      --status-ok-bg: #ECFDF5;
+      --status-ok-border: #6EE7B7;
+      --status-ok-text: #065F46;
+      --status-ok-dot: #10B981;
+
+      --status-warn-bg: #FFFBEB;
+      --status-warn-border: #FCD34D;
+      --status-warn-text: #92400E;
+      --status-warn-dot: #F59E0B;
+
+      --delta-down-bg: #DCFCE7;
+      --delta-down-text: #166534;
+      --delta-up-bg: #FFE4E6;
+      --delta-up-text: #9F1239;
+
+      --donut-track: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.09);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-app: #060919;
+      --bg-ambient-grad: linear-gradient(135deg, #090D24 0%, #160B2E 50%, #07192F 100%);
+      --bg-surface: rgba(15, 23, 42, 0.70);
+      --bg-surface-subtle: rgba(30, 41, 59, 0.66);
+      --bg-surface-hover: #283548;
+      --bg-input: rgba(15, 23, 42, 0.90);
+      --bg-header: rgba(10, 15, 30, 0.78);
+
+      /* Dark Mode Hero Card (Unchanged) */
+      --bg-hero: linear-gradient(135deg, #1E293B 0%, #0F2942 100%);
+      --hero-border: transparent;
+      --hero-tag-bg: rgba(255, 255, 255, 0.14);
+      --hero-tag-text: #FFFFFF;
+      --hero-tag-border: transparent;
+      --hero-btn-primary-bg: #FFFFFF;
+      --hero-btn-primary-text: #0F172A;
+      --hero-btn-sec-bg: rgba(255, 255, 255, 0.14);
+      --hero-btn-sec-text: #FFFFFF;
+      --hero-btn-sec-border: rgba(255, 255, 255, 0.2);
+      --hero-btn-sec-hover: rgba(255, 255, 255, 0.22);
+
+      /* Livelier Miami Neon Nights Lava-Lamp Orbs (Dark Mode) */
+      --orb-1: rgba(236, 72, 153, 0.60);   /* Hot Miami Vice Pink */
+      --orb-2: rgba(6, 182, 212, 0.56);    /* Electric Ocean Cyan */
+      --orb-3: rgba(139, 92, 246, 0.56);   /* Vivid Neon Violet */
+      --orb-4: rgba(244, 63, 94, 0.46);    /* Sunset Neon Coral */
+      --orb-5: rgba(56, 189, 248, 0.42);   /* Laser Sky Blue */
+      --orb-blend: screen;
+      --beta-bg: rgba(236, 72, 153, 0.16);
+      --beta-text: #F472B6;
+      --beta-border: rgba(244, 114, 182, 0.38);
+
+      --border-card: #1F2937;
+      --border-subtle: #1F2937;
+      --border-strong: #334155;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-on-hero: #F8FAFC;
+      --text-on-hero-muted: #94A3B8;
+
+      --accent-aki: #60A5FA;
+      --accent-aki-soft: rgba(37, 99, 235, 0.16);
+      --accent-aki-border: rgba(96, 165, 250, 0.3);
+
+      --accent-mum: #34D399;
+      --accent-mum-soft: rgba(5, 150, 105, 0.16);
+      --accent-mum-border: rgba(52, 211, 153, 0.3);
+
+      --accent-tory: #FB923C;
+      --accent-tory-soft: rgba(234, 88, 12, 0.16);
+      --accent-tory-border: rgba(251, 146, 60, 0.35);
+
+      --accent-stay: #EC4899;
+      --accent-stay-text: #F472B6;
+      --accent-stay-on: #FFFFFF;
+      --accent-stay-soft: rgba(236, 72, 153, 0.18);
+      --accent-stay-border: rgba(244, 114, 182, 0.45);
+
+      --status-ok-bg: rgba(16, 185, 129, 0.14);
+      --status-ok-border: rgba(52, 211, 153, 0.35);
+      --status-ok-text: #A7F3D0;
+      --status-ok-dot: #34D399;
+
+      --status-warn-bg: rgba(245, 158, 11, 0.14);
+      --status-warn-border: rgba(251, 191, 36, 0.35);
+      --status-warn-text: #FDE68A;
+      --status-warn-dot: #FBBF24;
+
+      --delta-down-bg: rgba(34, 197, 94, 0.2);
+      --delta-down-text: #86EFAC;
+      --delta-up-bg: rgba(244, 63, 94, 0.2);
+      --delta-up-text: #FDA4AF;
+
+      --donut-track: #1E293B;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-aki);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    input[type="number"] {
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       AMBIENT ANIMATED BACKGROUND (SUNNY BEACH LIGHT / MIAMI NEON DARK)
+       ========================================================================== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--bg-ambient-grad);
+      transition: background 0.5s ease;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(52px);
+      mix-blend-mode: var(--orb-blend);
+      will-change: transform, border-radius;
+      transition: background 0.5s ease;
+    }
+
+    .ambient-orb.orb-1 {
+      width: 44vw;
+      height: 44vw;
+      min-width: 320px;
+      min-height: 320px;
+      max-width: 640px;
+      max-height: 640px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle at 40% 40%, var(--orb-1) 0%, transparent 72%);
+      animation: lavaFloat1 13s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-2 {
+      width: 42vw;
+      height: 42vw;
+      min-width: 300px;
+      min-height: 300px;
+      max-width: 600px;
+      max-height: 600px;
+      top: 12%;
+      right: -10%;
+      background: radial-gradient(circle at 60% 40%, var(--orb-2) 0%, transparent 72%);
+      animation: lavaFloat2 15s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-3 {
+      width: 46vw;
+      height: 46vw;
+      min-width: 320px;
+      min-height: 320px;
+      max-width: 660px;
+      max-height: 660px;
+      bottom: -16%;
+      left: 12%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-3) 0%, transparent 72%);
+      animation: lavaFloat3 14s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-4 {
+      width: 36vw;
+      height: 36vw;
+      min-width: 260px;
+      min-height: 260px;
+      max-width: 520px;
+      max-height: 520px;
+      bottom: 6%;
+      right: 10%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-4) 0%, transparent 72%);
+      animation: lavaFloat4 11s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-5 {
+      width: 34vw;
+      height: 34vw;
+      min-width: 240px;
+      min-height: 240px;
+      max-width: 480px;
+      max-height: 480px;
+      top: 36%;
+      left: 34%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-5) 0%, transparent 72%);
+      animation: lavaFloat5 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes lavaFloat1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); border-radius: 54% 46% 48% 52% / 50% 56% 44% 50%; }
+      50%  { transform: translate3d(24vw, 18vh, 0) scale(1.22); border-radius: 42% 58% 60% 40% / 56% 42% 58% 44%; }
+      100% { transform: translate3d(10vw, 34vh, 0) scale(0.92); border-radius: 60% 40% 44% 56% / 44% 58% 42% 56%; }
+    }
+
+    @keyframes lavaFloat2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1.08); border-radius: 48% 52% 56% 44% / 52% 48% 52% 48%; }
+      50%  { transform: translate3d(-28vw, 22vh, 0) scale(0.88); border-radius: 58% 42% 40% 60% / 44% 56% 44% 56%; }
+      100% { transform: translate3d(-14vw, -16vh, 0) scale(1.2); border-radius: 44% 56% 52% 48% / 58% 42% 58% 42%; }
+    }
+
+    @keyframes lavaFloat3 {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96); border-radius: 52% 48% 42% 58% / 48% 52% 58% 42%; }
+      50%  { transform: translate3d(26vw, -26vh, 0) scale(1.24); border-radius: 40% 60% 56% 44% / 60% 40% 46% 54%; }
+      100% { transform: translate3d(-14vw, -12vh, 0) scale(1.04); border-radius: 56% 44% 48% 52% / 46% 54% 52% 48%; }
+    }
+
+    @keyframes lavaFloat4 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); border-radius: 46% 54% 52% 48% / 54% 46% 48% 52%; }
+      50%  { transform: translate3d(-26vw, -24vh, 0) scale(1.25); border-radius: 58% 42% 46% 54% / 42% 58% 54% 46%; }
+      100% { transform: translate3d(12vw, -8vh, 0) scale(0.9); border-radius: 44% 56% 58% 42% / 52% 48% 42% 58%; }
+    }
+
+    @keyframes lavaFloat5 {
+      0%   { transform: translate3d(-10vw, -8vh, 0) scale(0.92); border-radius: 50% 50% 44% 56% / 56% 44% 50% 50%; }
+      50%  { transform: translate3d(18vw, 16vh, 0) scale(1.26); border-radius: 42% 58% 54% 46% / 46% 54% 58% 42%; }
+      100% { transform: translate3d(-16vw, 18vh, 0) scale(1.06); border-radius: 56% 44% 46% 54% / 54% 46% 44% 56%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       HEADER & SYNC STATUS BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-aki);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .beta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--beta-bg);
+      color: var(--beta-text);
+      border: 1px solid var(--beta-border);
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Segmented Currency & Language Switchers */
+    .cur-group {
+      display: inline-flex;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .cur-btn,
+    .lang-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .cur-btn.active,
+    .lang-btn.active {
+      background: var(--accent-aki);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Editable FX Pills */
+    .fx-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .fx-pill input {
+      width: 44px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--accent-aki);
+    }
+
+    /* Theme Toggle Button */
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-theme:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    /* Live Sync Strip */
+    .sync-bar {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .sync-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 0.75rem;
+    }
+
+    .sync-left, .sync-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.72rem;
+      border: 1px solid transparent;
+    }
+
+    .status-pill.live {
+      background: var(--status-ok-bg);
+      border-color: var(--status-ok-border);
+      color: var(--status-ok-text);
+    }
+
+    .status-pill.fallback {
+      background: var(--status-warn-bg);
+      border-color: var(--status-warn-border);
+      color: var(--status-warn-text);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .status-pill.live .status-dot { background: var(--status-ok-dot); }
+    .status-pill.fallback .status-dot { background: var(--status-warn-dot); }
+
+    .btn-sync {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-aki);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+    .btn-sync:hover { opacity: 0.9; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinning {
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & DASHBOARD
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      padding: 20px 0 40px;
+    }
+
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 8fr 4fr;
+      }
+    }
+
+    .hero-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Hero Grand Total Card */
+    .hero-card {
+      background: var(--bg-hero);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--hero-border);
+      color: var(--text-on-hero);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-on-hero-muted);
+    }
+
+    .hero-cur-tag {
+      background: var(--hero-tag-bg);
+      color: var(--hero-tag-text);
+      border: 1px solid var(--hero-tag-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-amount {
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+
+    .hero-alt-curs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-on-hero-muted);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--hero-btn-primary-bg);
+      color: var(--hero-btn-primary-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-hero-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--hero-btn-sec-bg);
+      color: var(--hero-btn-sec-text);
+      border: 1px solid var(--hero-btn-sec-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+    .btn-hero-secondary:hover { background: var(--hero-btn-sec-hover); }
+
+    /* Per-Person Summary Row */
+    .person-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .person-summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .summary-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .person-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .native-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+
+    .badge-aki { background: var(--accent-aki-soft); color: var(--accent-aki); border-color: var(--accent-aki-border); }
+    .badge-mum { background: var(--accent-mum-soft); color: var(--accent-mum); border-color: var(--accent-mum-border); }
+    .badge-tory { background: var(--accent-tory-soft); color: var(--accent-tory); border-color: var(--accent-tory-border); }
+    .badge-stay { background: var(--accent-stay-soft); color: var(--accent-stay-text); border-color: var(--accent-stay-border); }
+
+    .summary-net {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-meta {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 8px;
+    }
+
+    .summary-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Donut Chart Card */
+    .donut-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .donut-svg-box {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+    }
+
+    .donut-svg-box svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .donut-center-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .donut-legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.78rem;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .legend-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-val {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .legend-pct {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 4px;
+      font-size: 0.72rem;
+    }
+
+    /* ==========================================================================
+       TRAVELER FLIGHT CARDS
+       ========================================================================== */
+    .flights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .flights-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .traveler-card {
+      overflow: hidden;
+    }
+
+    .traveler-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .traveler-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .traveler-route {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .traveler-tz-note {
+      font-size: 0.68rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 2px;
+      opacity: 0.92;
+    }
+
+    .traveler-total {
+      text-align: right;
+    }
+
+    .traveler-total-main {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .traveler-total-native {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .traveler-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Sub-cards for individual legs */
+    .leg-box {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .leg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px 8px;
+    }
+
+    .leg-head.nowrap {
+      flex-wrap: nowrap;
+    }
+
+    .leg-head.nowrap > div:first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .leg-head.nowrap > .pill {
+      flex-shrink: 0;
+    }
+
+    .leg-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .leg-detail {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .leg-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.66rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-muted {
+      background: var(--bg-surface-hover);
+      color: var(--text-secondary);
+    }
+
+    .pill-sync {
+      background: var(--accent-aki-soft);
+      color: var(--accent-aki);
+      border: 1px solid var(--accent-aki-border);
+    }
+
+    .pill-same {
+      background: var(--accent-mum-soft);
+      color: var(--accent-mum);
+      border: 1px solid var(--accent-mum-border);
+      margin-top: 4px;
+    }
+
+    .pill-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-text);
+      border: 1px solid var(--status-warn-border);
+      margin-top: 4px;
+    }
+
+    .pill-stay {
+      background: var(--accent-stay-soft);
+      color: var(--accent-stay-text);
+      border: 1px solid var(--accent-stay-border);
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+    .delta-down { background: var(--delta-down-bg); color: var(--delta-down-text); }
+    .delta-up { background: var(--delta-up-bg); color: var(--delta-up-text); }
+
+    .leg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+    }
+
+    .input-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+
+    .input-box span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input-box input {
+      width: 64px;
+      text-align: right;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .input-box.compact input {
+      width: 48px;
+      font-size: 0.78rem;
+    }
+
+    .input-box.price-prompt input {
+      width: 96px;
+    }
+
+    .input-box.price-prompt input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.74rem;
+    }
+
+    .text-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .text-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent-stay);
+    }
+
+    .text-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .btn-autofill {
+      flex-shrink: 0;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-stay-soft);
+      border: 1px solid var(--accent-stay-border);
+      color: var(--accent-stay-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-autofill:hover {
+      opacity: 0.85;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .url-hint {
+      font-size: 0.7rem;
+      color: var(--accent-stay-text);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .mini-toggle-group {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .mini-toggle-btn {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .mini-toggle-btn.active {
+      background: var(--accent-stay);
+      color: var(--accent-stay-on);
+    }
+
+    .btn-link-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-stay-text);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-stay-soft);
+      border: 1px solid var(--accent-stay-border);
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-link-subtle:hover {
+      opacity: 0.85;
+    }
+
+    .btn-clear-subtle {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 3px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-clear-subtle:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
+    }
+
+    .btn-lock-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-mum);
+      border: 1px solid var(--accent-mum);
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-lock-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-edit-unlock {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-edit-unlock:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .leg-box.is-locked {
+      border-color: var(--accent-mum-border);
+    }
+
+    .locked-total-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* Preset Toggle Pills */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn.active {
+      background: var(--accent-mum);
+      border-color: var(--accent-mum);
+      color: #FFFFFF;
+    }
+
+    .preset-btn.preset-aki.active {
+      background: var(--accent-aki);
+      border-color: var(--accent-aki);
+      color: #FFFFFF;
+    }
+
+    /* Custom Toggle Switch */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+      transition: background-color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .switch-input:checked + .switch-track {
+      background: var(--accent-aki);
+    }
+
+    .switch-input:checked + .switch-track .switch-thumb {
+      transform: translateX(15px);
+    }
+
+    .leg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+    }
+
+    .leg-total-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    /* Info / Connection Clear Banners */
+    .note-banner {
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.73rem;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .connection-clear-banner {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--status-ok-bg);
+      border: 1px solid var(--status-ok-border);
+      color: var(--status-ok-text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .connection-clear-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .connection-clear-body {
+      font-size: 0.72rem;
+      line-height: 1.48;
+      opacity: 0.95;
+    }
+
+    /* Contribution Slider Box */
+    .contrib-box {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--accent-aki-soft);
+      border: 1px solid var(--accent-aki-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-aki);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       COLLAPSIBLE ACCOMMODATION CARD
+       ========================================================================== */
+    .stay-trigger {
+      width: 100%;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .stay-trigger:hover {
+      background: var(--bg-surface-subtle);
+    }
+
+    .stay-body {
+      padding: 18px 20px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stay-body.hidden {
+      display: none;
+    }
+
+    .stay-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 840px) {
+      .stay-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .split-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .split-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .split-btn.active {
+      background: var(--accent-stay);
+      border-color: var(--accent-stay);
+      color: var(--accent-stay-on);
+    }
+
+    .custom-split-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+    .chevron.rotated {
+      transform: rotate(-90deg);
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       FAMILY PASSCODE GATE
+       ========================================================================== */
+    body.is-locked .site-header,
+    body.is-locked main {
+      display: none;
+    }
+
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .auth-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .auth-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .auth-brand .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      font-size: 24px;
+    }
+
+    .auth-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .auth-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 4px 6px 4px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .auth-input-wrap:focus-within {
+      border-color: var(--accent-aki);
+      box-shadow: 0 0 0 3px var(--accent-aki-soft);
+    }
+
+    .auth-input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 8px 0;
+    }
+
+    .auth-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .auth-vis-btn {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .auth-vis-btn:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .auth-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auth-remember input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent-aki);
+      cursor: pointer;
+    }
+
+    .auth-error {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--delta-up-text);
+      background: var(--delta-up-bg);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      text-align: center;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-aki);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .auth-submit:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    @keyframes authShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .auth-card.shake {
+      animation: authShake 0.32s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="is-locked">
+
+  <!-- Animated Ambient Background (Sunny Beach in Light Mode / Miami Neon in Dark Mode) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+    <div class="ambient-orb orb-5"></div>
+  </div>
+
+  <!-- ========================================================================
+       FAMILY PASSCODE GATE
+       ======================================================================== -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div id="auth-card" class="auth-card">
+      <div class="auth-top-bar">
+        <div class="cur-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fi">FI</button>
+        </div>
+        <button id="btn-auth-theme" type="button" class="btn-theme" aria-label="Toggle Dark Mode">
+          <span id="auth-theme-icon" aria-hidden="true">🌙</span>
+          <span id="auth-theme-label">Dark</span>
+        </button>
+      </div>
+
+      <div class="auth-brand">
+        <div class="brand-icon" aria-hidden="true">✈️</div>
+        <h2 id="auth-title" class="auth-title">
+          <span data-i18n="appTitle">Miami &amp; St. Thomas Trip Tracker</span>
+          <span class="beta-badge">Beta</span>
+        </h2>
+        <p class="auth-sub" data-i18n="authSubtitle">Enter passcode to continue</p>
+      </div>
+
+      <form id="auth-form" class="auth-form" autocomplete="on">
+        <div class="auth-input-wrap">
+          <input id="auth-input" type="password" class="auth-input" placeholder="Enter family passcode" autocomplete="current-password" required />
+          <button id="btn-auth-vis" type="button" class="auth-vis-btn">Show</button>
+        </div>
+
+        <label class="auth-remember">
+          <input id="auth-remember" type="checkbox" checked />
+          <span data-i18n="authRemember">Remember this device</span>
+        </label>
+
+        <div id="auth-error" class="auth-error hidden" role="alert"></div>
+
+        <button type="submit" class="auth-submit" data-i18n="authUnlock">Unlock Trip Tracker</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HEADER & LIVE SYNC BAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <!-- Title & Subtitle -->
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">✈️</div>
+          <div>
+            <h1 class="brand-title">
+              <span data-i18n="appTitle">Miami &amp; St. Thomas Trip Tracker</span>
+              <span class="beta-badge">Beta</span>
+            </h1>
+            <p class="brand-sub" data-i18n="appSubtitle">May 7 – May 18, 2027 · Aki, Mum &amp; Tory</p>
+          </div>
+        </div>
+
+        <!-- Controls: Currency Switcher, FX Inputs, Language Switcher, Dark Mode Toggle -->
+        <div class="header-controls">
+          <div class="cur-group" role="group" aria-label="Display Currency">
+            <button type="button" class="cur-btn active" data-cur="GBP">GBP (£)</button>
+            <button type="button" class="cur-btn" data-cur="EUR">EUR (€)</button>
+            <button type="button" class="cur-btn" data-cur="USD">USD ($)</button>
+          </div>
+
+          <div class="fx-wrap">
+            <label class="fx-pill">
+              <span>£1=€</span>
+              <input id="fx-eur" type="number" step="0.01" min="0.5" max="3.0" value="1.20" aria-label="GBP to EUR rate" />
+            </label>
+            <label class="fx-pill">
+              <span>£1=$</span>
+              <input id="fx-usd" type="number" step="0.01" min="0.5" max="3.0" value="1.30" aria-label="GBP to USD rate" />
+            </label>
+          </div>
+
+          <div class="cur-group" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fi">FI</button>
+          </div>
+
+          <button id="btn-theme" type="button" class="btn-theme" aria-label="Toggle Dark Mode">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label">Dark</span>
+          </button>
+
+          <button id="btn-lock-app" type="button" class="btn-theme" aria-label="Lock Trip Tracker">
+            <span aria-hidden="true">🔒</span>
+            <span data-i18n="btnLockApp">Lock</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Sync Status Strip -->
+    <div class="sync-bar">
+      <div class="container">
+        <div class="sync-inner">
+          <div class="sync-left">
+            <span id="status-pill" class="status-pill fallback">
+              <span class="status-dot"></span>
+              <span id="status-text">Test Snapshot · Ready for 00:00 UTC Auto-Update</span>
+            </span>
+            <span id="fx-status" style="color: var(--text-muted); font-weight: 500;">FX: Fetching live rates…</span>
+          </div>
+          <div class="sync-right">
+            <span style="color: var(--text-muted);">
+              <span data-i18n="countdownLabel">Next 00:00 UTC check in</span> <strong id="utc-countdown" class="tabular" style="color: var(--text-primary);">--h --m --s</strong>
+            </span>
+            <button id="btn-sync" type="button" class="btn-sync">
+              <svg id="sync-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+              <span data-i18n="btnSync">Check Latest Prices &amp; FX</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main>
+    <div class="container stack-lg">
+
+      <!-- 1. SUMMARY DASHBOARD -->
+      <section class="dashboard-grid">
+        <div class="hero-col">
+          <!-- Grand Total Card -->
+          <div class="hero-card">
+            <div>
+              <div class="hero-kicker">
+                <span id="hero-label" data-i18n="heroKicker">Grand Total · Flights &amp; Stays</span>
+                <span id="hero-cur-tag" class="hero-cur-tag">GBP</span>
+              </div>
+              <div id="hero-total" class="hero-amount tabular">£1,812</div>
+              <div id="hero-alt-curs" class="hero-alt-curs tabular">
+                <span>£1,812 GBP</span> · <span>€2,174 EUR</span> · <span>$2,356 USD</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button id="btn-whatsapp" type="button" class="btn-hero-primary">
+                <span>📋</span>
+                <span data-i18n="btnWhatsApp">Copy WhatsApp Summary</span>
+              </button>
+              <button id="btn-share-link" type="button" class="btn-hero-secondary">
+                <span>🔗</span>
+                <span data-i18n="btnShareLink">Copy Shareable Link</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Per-Person Summary Cards -->
+          <div class="person-summary-grid">
+            <!-- Aki -->
+            <div class="card summary-card">
+              <div class="summary-top">
+                <div class="person-label">
+                  <span class="dot" style="background: var(--accent-aki);"></span>
+                  <span data-i18n="nameAki">Aki</span>
+                </div>
+                <span id="sum-aki-native" class="native-badge badge-aki tabular">£612 GBP</span>
+              </div>
+              <div id="sum-aki-net" class="summary-net tabular">£612</div>
+              <div class="summary-meta tabular">
+                <div class="summary-meta-row"><span data-i18n="rowFlights">Flights</span><strong id="sum-aki-flights">£612</strong></div>
+                <div class="summary-meta-row"><span data-i18n="rowStay">Accommodation</span><strong id="sum-aki-stay">£0</strong></div>
+                <div id="sum-aki-contrib-row" class="summary-meta-row hidden"><span data-i18n="rowToMum">To Mum's flight</span><strong id="sum-aki-contrib">+£0</strong></div>
+              </div>
+            </div>
+
+            <!-- Mum -->
+            <div class="card summary-card">
+              <div class="summary-top">
+                <div class="person-label">
+                  <span class="dot" style="background: var(--accent-mum);"></span>
+                  <span data-i18n="nameMum">Mum</span>
+                </div>
+                <span id="sum-mum-native" class="native-badge badge-mum tabular">€734 EUR</span>
+              </div>
+              <div id="sum-mum-net" class="summary-net tabular">£612</div>
+              <div class="summary-meta tabular">
+                <div class="summary-meta-row"><span data-i18n="rowFlights">Flights</span><strong id="sum-mum-flights">£612</strong></div>
+                <div class="summary-meta-row"><span data-i18n="rowStay">Accommodation</span><strong id="sum-mum-stay">£0</strong></div>
+                <div id="sum-mum-contrib-row" class="summary-meta-row hidden"><span data-i18n="rowFromAki">From Aki</span><strong id="sum-mum-contrib">-£0</strong></div>
+              </div>
+            </div>
+
+            <!-- Tory -->
+            <div class="card summary-card">
+              <div class="summary-top">
+                <div class="person-label">
+                  <span class="dot" style="background: var(--accent-tory);"></span>
+                  <span data-i18n="nameTory">Tory</span>
+                </div>
+                <span id="sum-tory-native" class="native-badge badge-tory tabular">$764 USD</span>
+              </div>
+              <div id="sum-tory-net" class="summary-net tabular">£588</div>
+              <div class="summary-meta tabular">
+                <div class="summary-meta-row"><span data-i18n="rowFlights">Flights</span><strong id="sum-tory-flights">£588</strong></div>
+                <div class="summary-meta-row"><span data-i18n="rowStay">Accommodation</span><strong id="sum-tory-stay">£0</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Donut Chart Card -->
+        <div class="card donut-card">
+          <div class="summary-top">
+            <h2 style="font-size: 0.9rem; font-weight: 800;" data-i18n="donutTitle">Cost Breakdown</h2>
+            <span style="font-size: 0.72rem; color: var(--text-muted);" data-i18n="donutMeta">Live share</span>
+          </div>
+
+          <div class="donut-wrap">
+            <div class="donut-svg-box">
+              <svg viewBox="0 0 160 160" aria-label="Trip Cost Share Donut Chart">
+                <circle cx="80" cy="80" r="60" fill="none" stroke="var(--donut-track)" stroke-width="20"></circle>
+                <g id="donut-segments"></g>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-center-label" data-i18n="donutCenter">Total</span>
+                <span id="donut-center-val" class="donut-center-val tabular">£1,812</span>
+              </div>
+            </div>
+
+            <div id="donut-legend" class="donut-legend tabular"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CONFIRMED FLIGHT CARDS -->
+      <section class="flights-grid">
+
+        <!-- CARD A: AKI -->
+        <article class="card traveler-card">
+          <div class="traveler-header">
+            <div>
+              <div class="traveler-title">
+                <span class="dot" style="background: var(--accent-aki);"></span>
+                <span data-i18n="akiTitle">Aki's Flights</span>
+              </div>
+              <div class="traveler-route" data-i18n="akiRoute">London Heathrow ↔ Miami ↔ St. Thomas</div>
+              <div class="traveler-tz-note" data-i18n="localTimesNote">All times shown are local to each airport</div>
+            </div>
+            <div class="traveler-total">
+              <div id="card-aki-total" class="traveler-total-main tabular" style="color: var(--accent-aki);">£612</div>
+              <div id="card-aki-native" class="traveler-total-native tabular">£612 GBP</div>
+            </div>
+          </div>
+
+          <div class="traveler-body">
+            <!-- Leg 1: LHR -> MIA -->
+            <div class="leg-box">
+              <div class="leg-head nowrap">
+                <div>
+                  <div class="leg-title" data-i18n="leg1Title">Leg 1 · Fri 7 May · LHR → MIA</div>
+                  <div class="leg-detail">British Airways <strong>BA207</strong> · 09:45 → 14:20</div>
+                  <div class="leg-sub" data-i18n="akiLeg1Sub">Direct · 9h 35m · LHR Terminal 5</div>
+                </div>
+                <span id="aki-lhr-tag" class="pill pill-muted">Avios Reward</span>
+              </div>
+              <div class="preset-row">
+                <button type="button" class="preset-btn preset-aki active" data-aki-preset="95"><span data-i18n="presetAvios">Avios Reward</span> (<span data-gbp="95">£95</span>)</button>
+                <button type="button" class="preset-btn preset-aki" data-aki-manual="true" data-i18n="presetManual">Add Manually</button>
+              </div>
+              <div class="leg-row">
+                <label for="in-aki-lhr-mia" style="color: var(--text-secondary); font-weight: 500;" data-i18n="fareLabel">Fare</label>
+                <div class="input-box">
+                  <span class="cur-sym">£</span>
+                  <input id="in-aki-lhr-mia" data-field="akiLhrMia" type="number" min="0" step="1" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Leg 2: MIA -> STT (AA2969) -->
+            <div class="leg-box">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="leg2Title">Leg 2 · Mon 10 May · MIA → STT</div>
+                  <div class="leg-detail">American Airlines <strong>AA2969</strong> · 12:45 → 15:30</div>
+                  <div class="leg-sub" data-i18n="akiLeg2Sub">Direct · 2h 45m · Synced with Mum</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                  <span class="pill pill-sync" data-i18n="pillDailySync" data-i18n-title="pillDailySyncTip" title="Auto-tracks this flight price every day at 00:00 UTC">↻ Updated daily · 00:00 UTC</span>
+                  <span id="delta-mia-stt" class="delta-pill hidden"></span>
+                </div>
+              </div>
+              <div class="leg-row">
+                <label for="in-mia-stt" style="color: var(--text-secondary);" data-i18n="baseFare">Base Fare</label>
+                <div class="input-box">
+                  <span class="cur-sym">£</span>
+                  <input id="in-mia-stt" data-field="miaSttBase" type="number" min="0" step="1" />
+                </div>
+              </div>
+              <div class="leg-row">
+                <label class="switch-label">
+                  <input id="bag-aki-mia-stt" type="checkbox" class="switch-input" checked />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                  <span id="lbl-bag-aki-mia-stt">Checked Bag (+£43)</span>
+                </label>
+                <span id="tot-aki-mia-stt" class="leg-total-val tabular" style="color: var(--accent-aki);">£187</span>
+              </div>
+              <div class="leg-footer">
+                <span style="color: var(--text-muted);">American Airlines</span>
+                <a href="https://www.google.com/travel/flights?q=Flights%20to%20STT%20from%20MIA%20on%202027-05-10%20oneway" target="_blank" rel="noopener noreferrer">Google Flights ↗</a>
+              </div>
+            </div>
+
+            <!-- Leg 3: STT -> LHR (AA2969 -> BA208) -->
+            <div class="leg-box">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="leg3Title">Leg 3 · Tue 18 May · STT → LHR</div>
+                  <div class="leg-detail" data-i18n-html="leg3Detail"><strong>AA2969 → BA208</strong> via MIA · 16:34 → 12:35 (+1)</div>
+                  <div class="leg-sub" data-i18n="akiLeg3Sub">1-stop MIA (2h 55m) · 15h 01m · Synced with Mum</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                  <span class="pill pill-sync" data-i18n="pillDailySync" data-i18n-title="pillDailySyncTip" title="Auto-tracks this flight price every day at 00:00 UTC">↻ Updated daily · 00:00 UTC</span>
+                  <span id="delta-stt-lhr" class="delta-pill hidden"></span>
+                </div>
+              </div>
+              <div class="leg-row">
+                <label for="in-stt-lhr" style="color: var(--text-secondary);" data-i18n="baseFare">Base Fare</label>
+                <div class="input-box">
+                  <span class="cur-sym">£</span>
+                  <input id="in-stt-lhr" data-field="sttLhrBase" type="number" min="0" step="1" />
+                </div>
+              </div>
+              <div class="leg-row">
+                <label class="switch-label">
+                  <input id="bag-aki-stt-lhr" type="checkbox" class="switch-input" checked />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                  <span id="lbl-bag-aki-stt-lhr">Checked Bag (+£64)</span>
+                </label>
+                <span id="tot-aki-stt-lhr" class="leg-total-val tabular" style="color: var(--accent-aki);">£330</span>
+              </div>
+              <div class="leg-footer">
+                <span style="color: var(--text-muted);">AA / British Airways</span>
+                <a href="https://www.google.com/travel/flights?q=Flights%20to%20LHR%20from%20STT%20on%202027-05-18%20oneway" target="_blank" rel="noopener noreferrer">Google Flights ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD B: MUM -->
+        <article class="card traveler-card">
+          <div class="traveler-header">
+            <div>
+              <div class="traveler-title">
+                <span class="dot" style="background: var(--accent-mum);"></span>
+                <span data-i18n="mumTitle">Mum's Flights</span>
+              </div>
+              <div class="traveler-route" data-i18n="mumRoute">London Heathrow ↔ Miami ↔ St. Thomas</div>
+              <div class="traveler-tz-note" data-i18n="localTimesNote">All times shown are local to each airport</div>
+            </div>
+            <div class="traveler-total">
+              <div id="card-mum-total" class="traveler-total-main tabular" style="color: var(--accent-mum);">£612</div>
+              <div id="card-mum-native" class="traveler-total-native tabular">€734 EUR</div>
+            </div>
+          </div>
+
+          <div class="traveler-body">
+            <div class="note-banner">
+              <span>ℹ️</span>
+              <span data-i18n="mumInfo">Helsinki ↔ London flights are sorted separately with Mum.</span>
+            </div>
+
+            <!-- Leg 1: LHR -> MIA -->
+            <div class="leg-box">
+              <div class="leg-head nowrap">
+                <div>
+                  <div class="leg-title" data-i18n="leg1Title">Leg 1 · Fri 7 May · LHR → MIA</div>
+                  <div class="leg-detail">British Airways <strong>BA207</strong> · 09:45 → 14:20</div>
+                  <div class="leg-sub" data-i18n="mumLeg1Sub">Direct · 9h 35m · LHR Terminal 5</div>
+                  <span class="pill pill-same" data-i18n="sameFlightAki">Same flight as Aki</span>
+                </div>
+                <span id="mum-lhr-tag" class="pill pill-muted">Avios Reward</span>
+              </div>
+              <div class="preset-row">
+                <button type="button" class="preset-btn active" data-mum-preset="95"><span data-i18n="presetAvios">Avios Reward</span> (<span data-gbp="95">£95</span>)</button>
+                <button type="button" class="preset-btn" data-mum-preset="449"><span data-i18n="presetCash">Cash</span> (~<span data-gbp="449">£449</span>)</button>
+                <button type="button" class="preset-btn" data-mum-manual="true" data-i18n="presetManual">Add Manually</button>
+              </div>
+              <div class="leg-row">
+                <label for="in-mum-lhr-mia" style="color: var(--text-secondary);" data-i18n="fareLabel">Fare</label>
+                <div class="input-box">
+                  <span class="cur-sym">£</span>
+                  <input id="in-mum-lhr-mia" data-field="mumLhrMia" type="number" min="0" step="1" />
+                </div>
+              </div>
+              <div class="leg-footer">
+                <span style="color: var(--text-muted);">British Airways</span>
+                <a href="https://www.google.com/travel/flights?q=Flights%20to%20MIA%20from%20LHR%20on%202027-05-07%20oneway" target="_blank" rel="noopener noreferrer">Google Flights ↗</a>
+              </div>
+            </div>
+
+            <!-- Leg 2: MIA -> STT (Synced) -->
+            <div class="leg-box">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="leg2Title">Leg 2 · Mon 10 May · MIA → STT</div>
+                  <div class="leg-detail">American Airlines <strong>AA2969</strong> · 12:45 → 15:30</div>
+                  <div class="leg-sub"><span data-i18n="syncedBase">Synced base fare:</span> <strong id="sync-mum-mia-stt" class="tabular">£144</strong></div>
+                </div>
+                <span class="pill pill-sync" data-i18n="pillSynced">Synced</span>
+              </div>
+              <div class="leg-row">
+                <label class="switch-label">
+                  <input id="bag-mum-mia-stt" type="checkbox" class="switch-input" checked />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                  <span id="lbl-bag-mum-mia-stt">Checked Bag (+£43)</span>
+                </label>
+                <span id="tot-mum-mia-stt" class="leg-total-val tabular" style="color: var(--accent-mum);">£187</span>
+              </div>
+            </div>
+
+            <!-- Leg 3: STT -> LHR (Synced) -->
+            <div class="leg-box">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="leg3Title">Leg 3 · Tue 18 May · STT → LHR</div>
+                  <div class="leg-detail" data-i18n-html="leg3Detail"><strong>AA2969 → BA208</strong> via MIA · 16:34 → 12:35 (+1)</div>
+                  <div class="leg-sub"><span data-i18n="syncedBase">Synced base fare:</span> <strong id="sync-mum-stt-lhr" class="tabular">£266</strong></div>
+                </div>
+                <span class="pill pill-sync" data-i18n="pillSynced">Synced</span>
+              </div>
+              <div class="leg-row">
+                <label class="switch-label">
+                  <input id="bag-mum-stt-lhr" type="checkbox" class="switch-input" checked />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                  <span id="lbl-bag-mum-stt-lhr">Checked Bag (+£64)</span>
+                </label>
+                <span id="tot-mum-stt-lhr" class="leg-total-val tabular" style="color: var(--accent-mum);">£330</span>
+              </div>
+            </div>
+
+            <!-- Aki Contribution Slider -->
+            <div class="contrib-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.75rem;">
+                <label for="slider-contrib" style="font-weight:700; color:var(--text-primary);" data-i18n="contribTitle">Aki's contribution toward Mum's flights</label>
+                <strong id="lbl-contrib" class="tabular" style="color:var(--accent-aki);">£0</strong>
+              </div>
+              <input id="slider-contrib" type="range" min="0" max="450" step="10" value="0" />
+              <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted);">
+                <span data-gbp="0">£0</span>
+                <span data-i18n="contribSub">Transfers from Mum → Aki</span>
+                <span data-gbp="450">£450</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD C: TORY -->
+        <article class="card traveler-card">
+          <div class="traveler-header">
+            <div>
+              <div class="traveler-title">
+                <span class="dot" style="background: var(--accent-tory);"></span>
+                <span data-i18n="toryTitle">Tory's Flights</span>
+              </div>
+              <div class="traveler-route" data-i18n="toryRoute">Los Angeles ↔ Miami ↔ St. Thomas (2 AA Returns)</div>
+              <div class="traveler-tz-note" data-i18n="localTimesNote">All times shown are local to each airport</div>
+            </div>
+            <div class="traveler-total">
+              <div id="card-tory-total" class="traveler-total-main tabular" style="color: var(--accent-tory);">£588</div>
+              <div id="card-tory-native" class="traveler-total-native tabular">$764 USD</div>
+            </div>
+          </div>
+
+          <div class="traveler-body">
+            <!-- CONNECTION CLEAR BANNER -->
+            <div class="connection-clear-banner">
+              <div class="connection-clear-title">
+                <span>✅</span>
+                <span data-i18n="connTitle">Connection Clear · 2h 34m layover in Miami (18 May)</span>
+              </div>
+              <p class="connection-clear-body" data-i18n-html="connBody">
+                <strong>AA592</strong> lands in MIA at <strong>15:46</strong> after US CBP pre-inspection in St. Thomas (domestic arrival in MIA), leaving <strong>2h 34m</strong> before <strong>AA2290</strong> departs at <strong>18:20</strong>.
+                <br />
+                <em>Tip:</em> Since these are two separate AA tickets, allow time to claim &amp; re-check luggage at MIA (bag-drop cutoff is typically 45 mins prior, ~17:35).
+              </p>
+            </div>
+
+            <!-- Ticket 1: LAX <-> MIA Return -->
+            <div class="leg-box">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="t1Title">Ticket 1 · LAX ↔ MIA Return</div>
+                  <div class="leg-detail" data-i18n-html="t1Out">Out: Fri 7 May · <strong>AA3013</strong> · 13:51 LAX → 22:00 MIA (5h 09m)</div>
+                  <div class="leg-detail" data-i18n-html="t1Ret">Ret: Tue 18 May · <strong>AA2290</strong> · 18:20 MIA → 21:15 LAX (5h 55m)</div>
+                  <div class="leg-sub" data-i18n="directBoth">Direct both ways · American Airlines</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                  <span class="pill pill-sync" data-i18n="pillDailySync" data-i18n-title="pillDailySyncTip" title="Auto-tracks this flight price every day at 00:00 UTC">↻ Updated daily · 00:00 UTC</span>
+                  <span id="delta-tory-lax-mia" class="delta-pill hidden"></span>
+                </div>
+              </div>
+
+              <div class="leg-row">
+                <label for="in-tory-lax-mia" style="color: var(--text-secondary);" data-i18n="baseReturnFare">Base Return Fare</label>
+                <div class="input-box">
+                  <span class="cur-sym">£</span>
+                  <input id="in-tory-lax-mia" data-field="toryLaxMiaBase" type="number" min="0" step="1" />
+                </div>
+              </div>
+
+              <div class="leg-row">
+                <label class="switch-label">
+                  <input id="bag-tory-lax-mia" type="checkbox" class="switch-input" />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                  <span data-i18n="bagRt">Checked Bag (Round-Trip)</span>
+                </label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="input-box compact" title="Editable round-trip bag estimate">
+                    <span class="cur-sym">£</span>
+                    <input id="in-bag-tory-lax-mia" data-field="bagToryLaxMiaFee" type="number" min="0" step="1" aria-label="LAX-MIA round-trip bag fee" />
+                  </div>
+                  <span id="tot-tory-lax-mia" class="leg-total-val tabular" style="color: var(--accent-tory);">£237</span>
+                </div>
+              </div>
+
+              <div class="leg-footer">
+                <span style="color: var(--text-muted);">American Airlines</span>
+                <a href="https://www.google.com/travel/flights?q=Flights%20to%20MIA%20from%20LAX%20on%202027-05-07%20through%202027-05-18" target="_blank" rel="noopener noreferrer">Google Flights ↗</a>
+              </div>
+            </div>
+
+            <!-- Ticket 2: MIA <-> STT Return -->
+            <div class="leg-box">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="t2Title">Ticket 2 · MIA ↔ STT Return</div>
+                  <div class="leg-detail" data-i18n-html="t2Out">Out: Mon 10 May · <strong>AA2969</strong> · 12:45 MIA → 15:30 STT (2h 45m)</div>
+                  <span class="pill pill-same" data-i18n="sameFlight">Same flight as Aki &amp; Mum</span>
+                  <div class="leg-detail" style="margin-top:4px;" data-i18n-html="t2Ret">Ret: Tue 18 May · <strong>AA592</strong> · 12:36 STT → 15:46 MIA (3h 10m)</div>
+                  <div class="leg-sub" data-i18n="directBoth">Direct both ways · American Airlines</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                  <span class="pill pill-sync" data-i18n="pillDailySync" data-i18n-title="pillDailySyncTip" title="Auto-tracks this flight price every day at 00:00 UTC">↻ Updated daily · 00:00 UTC</span>
+                  <span id="delta-tory-mia-stt" class="delta-pill hidden"></span>
+                </div>
+              </div>
+
+              <div class="leg-row">
+                <label for="in-tory-mia-stt" style="color: var(--text-secondary);" data-i18n="baseReturnFare">Base Return Fare</label>
+                <div class="input-box">
+                  <span class="cur-sym">£</span>
+                  <input id="in-tory-mia-stt" data-field="toryMiaSttBase" type="number" min="0" step="1" />
+                </div>
+              </div>
+
+              <div class="leg-row">
+                <label class="switch-label">
+                  <input id="bag-tory-mia-stt" type="checkbox" class="switch-input" />
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                  <span data-i18n="bagRt">Checked Bag (Round-Trip)</span>
+                </label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="input-box compact" title="Editable round-trip bag estimate">
+                    <span class="cur-sym">£</span>
+                    <input id="in-bag-tory-mia-stt" data-field="bagToryMiaSttFee" type="number" min="0" step="1" aria-label="MIA-STT round-trip bag fee" />
+                  </div>
+                  <span id="tot-tory-mia-stt" class="leg-total-val tabular" style="color: var(--accent-tory);">£351</span>
+                </div>
+              </div>
+
+              <div class="leg-footer">
+                <span style="color: var(--text-muted);">American Airlines</span>
+                <a href="https://www.google.com/travel/flights?q=Flights%20to%20STT%20from%20MIA%20on%202027-05-10%20through%202027-05-18" target="_blank" rel="noopener noreferrer">Google Flights ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. COLLAPSIBLE ACCOMMODATION SECTION (EXPANDED BY DEFAULT) -->
+      <section class="card" style="overflow: hidden;">
+        <button id="btn-toggle-stay" type="button" class="stay-trigger" aria-expanded="true">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span class="dot" style="background: var(--accent-stay); width:12px; height:12px;"></span>
+            <div>
+              <div style="font-size:0.95rem; font-weight:800; color:var(--text-primary);" data-i18n="stayTitle">Accommodation</div>
+              <div id="stay-header-sub" style="font-size:0.75rem; color:var(--text-muted);" data-i18n="staySub">Miami (Reserved · 3 nights) &amp; St. Thomas (8 nights · Tory to add)</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span id="stay-header-total" class="native-badge badge-stay tabular">£822</span>
+            <svg id="stay-chevron" class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+
+        <div id="stay-body" class="stay-body">
+          <div class="stay-grid">
+            <!-- Miami: Reserved (Lockable / Editable) -->
+            <div id="miami-card-box" class="leg-box is-locked">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="miamiTitle">Miami · 3 Nights · Fri 7 – Mon 10 May</div>
+                  <div class="leg-detail" data-i18n-html="miamiProp"><strong>Alea Miami — 2BR / 2Bath Luxury High-Rise</strong></div>
+                  <div class="leg-sub" data-i18n="miamiAddress">230 NE 4th St, Downtown Miami · Check-in 16:00 (after BA207 arrives 14:20) · Check-out 11:00</div>
+                  <span class="pill pill-same" data-i18n="miamiCancel">✓ Free cancellation until 6 Apr 2027</span>
+                </div>
+                <span id="miami-status-badge" class="pill pill-same" style="margin-top:0;" data-i18n="miamiBadgeLocked">🔒 Reserved · 10% Genius discount applied</span>
+              </div>
+
+              <!-- MIAMI LOCKED / FROZEN READ-ONLY VIEW -->
+              <div id="miami-locked-view" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="leg-row">
+                  <div>
+                    <div style="color: var(--text-secondary); font-weight: 500;" data-i18n="stayTotalLabel">Total Stay (3 nights)</div>
+                    <div id="miami-locked-rate-meta" class="leg-sub tabular">£274/night · £91/person/night</div>
+                  </div>
+                  <span id="miami-locked-total" class="locked-total-val tabular">£822</span>
+                </div>
+
+                <div class="leg-row" style="flex-direction:column; align-items:stretch; gap:6px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                    <span class="field-label" data-i18n="miamiSplitTitle">Miami Cost Split (All 3 staying)</span>
+                    <span id="miami-locked-split-mode" class="pill pill-stay">Split 3 Ways (33%)</span>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                    <span class="field-label" data-i18n="sttLockedSplitLbl">Cost Split:</span>
+                    <span id="miami-locked-split-readout" class="tabular" style="font-size:0.74rem; font-weight:700; color:var(--accent-stay-text);">Aki: £274 · Mum: £274 · Tory: £274</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MIAMI EDITABLE VIEW -->
+              <div id="miami-edit-view" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="leg-row">
+                  <div>
+                    <label for="in-stay-miami" style="color: var(--text-secondary); font-weight: 500;" data-i18n="stayTotalLabel">Total Stay (3 nights)</label>
+                    <div id="miami-rate-meta" class="leg-sub tabular">£274/night · £91/person/night</div>
+                  </div>
+                  <div class="input-box price-prompt">
+                    <span class="cur-sym">£</span>
+                    <input id="in-stay-miami" data-field="stayMiami" type="number" min="0" step="1" placeholder="Insert Price" />
+                  </div>
+                </div>
+
+                <!-- Miami Split Controls -->
+                <div class="leg-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                    <span class="field-label" data-i18n="miamiSplitTitle">Miami Cost Split (All 3 staying)</span>
+                    <span id="miami-split-readout" class="tabular" style="font-size:0.72rem; font-weight:700; color:var(--accent-stay-text);">Aki: £274 · Mum: £274 · Tory: £274</span>
+                  </div>
+                  <div class="split-selector" role="group" aria-label="Miami Accommodation Split Mode">
+                    <button type="button" class="split-btn active" data-split="equal" data-i18n="splitEqual">Split 3 Ways (33%)</button>
+                    <button type="button" class="split-btn" data-split="aki_tory" data-i18n="splitAkiTory">Aki &amp; Tory Cover (50/50)</button>
+                    <button type="button" class="split-btn" data-split="custom" data-i18n="splitCustom">Custom %</button>
+                  </div>
+
+                  <div id="custom-split-box" class="custom-split-grid hidden">
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+                      <label for="in-split-aki" style="font-size:0.7rem; font-weight:600;" data-i18n="splitAkiLbl">Aki %</label>
+                      <div class="input-box compact" style="margin-top:4px;">
+                        <input id="in-split-aki" type="number" min="0" max="100" step="5" value="34" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+                      <label for="in-split-mum" style="font-size:0.7rem; font-weight:600;" data-i18n="splitMumLbl">Mum %</label>
+                      <div class="input-box compact" style="margin-top:4px;">
+                        <input id="in-split-mum" type="number" min="0" max="100" step="5" value="33" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+                      <label for="in-split-tory" style="font-size:0.7rem; font-weight:600;" data-i18n="splitToryLbl">Tory %</label>
+                      <div class="input-box compact" style="margin-top:4px;">
+                        <input id="in-split-tory" type="number" min="0" max="100" step="5" value="33" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Miami Footer: Lock / Edit + Booking.com Link -->
+              <div class="leg-footer" style="padding-top:8px; border-top:1px solid var(--border-subtle); flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button id="btn-miami-lock" type="button" class="btn-lock-primary hidden">
+                    <span>🔒</span>
+                    <span data-i18n="btnLockMiami">Lock In Price</span>
+                  </button>
+                  <button id="btn-miami-reset" type="button" class="btn-edit-unlock hidden">
+                    <span>↺</span>
+                    <span id="lbl-miami-reset">Revert to £822</span>
+                  </button>
+                  <button id="btn-miami-edit" type="button" class="btn-edit-unlock">
+                    <span>✏️</span>
+                    <span data-i18n="btnEditStt">Edit Details</span>
+                  </button>
+                </div>
+                <a href="https://www.booking.com/hotel/us/miami-brickell-skyline-luxury-high-rise-2br-2bath-walking-distance-to-kaseya-bay.en-gb.html" target="_blank" rel="noopener noreferrer" data-i18n="viewBooking">View on Booking.com ↗</a>
+              </div>
+            </div>
+
+            <!-- St. Thomas: Tory's Interactive Builder -->
+            <div id="stt-card-box" class="leg-box">
+              <div class="leg-head">
+                <div>
+                  <div class="leg-title" data-i18n="sttTitle">St. Thomas · 8 Nights · Mon 10 – Tue 18 May</div>
+                  <div id="stt-preview-name" class="leg-detail hidden"></div>
+                  <div id="stt-preview-sub" class="leg-sub" data-i18n="sttSub">Paste a link to auto-fill name &amp; site, or enter details below</div>
+                  <span id="stt-cancel-pill" class="pill hidden"></span>
+                </div>
+                <span id="stt-status-badge" class="pill pill-muted" data-i18n="sttBadgePending">Tory to Add</span>
+              </div>
+
+              <!-- LOCKED / FROZEN READ-ONLY VIEW -->
+              <div id="stt-locked-view" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="leg-row">
+                  <div>
+                    <div style="color: var(--text-secondary); font-weight: 500;" data-i18n="staySttLabel">Total Stay (8 nights)</div>
+                    <div id="stt-locked-rate-meta" class="leg-sub tabular"></div>
+                  </div>
+                  <span id="stt-locked-total" class="locked-total-val tabular">£0</span>
+                </div>
+
+                <div class="leg-row" style="flex-direction:column; align-items:stretch; gap:6px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                    <span class="field-label">
+                      <span data-i18n="sttLockedGuestsLbl">Guests:</span>
+                      <strong id="stt-locked-guests" style="color: var(--text-primary);"></strong>
+                    </span>
+                    <span id="stt-locked-split-mode" class="pill pill-stay"></span>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                    <span class="field-label" data-i18n="sttLockedSplitLbl">Split:</span>
+                    <span id="stt-locked-split-readout" class="tabular" style="font-size:0.74rem; font-weight:700; color:var(--accent-stay-text);"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- EDITABLE FORM VIEW -->
+              <div id="stt-edit-view" style="display:flex; flex-direction:column; gap:10px;">
+                <!-- Link Paste + Auto-fill -->
+                <div class="field-stack">
+                  <label for="in-stt-url" class="field-label" data-i18n="sttUrlLabel">Listing Link (Booking.com, Airbnb, Vrbo, Hotel)</label>
+                  <div class="text-input-row">
+                    <input id="in-stt-url" type="url" class="text-input" placeholder="https://www.booking.com/... or airbnb.com/..." autocomplete="off" />
+                    <button id="btn-stt-parse" type="button" class="btn-autofill" data-i18n="btnAutoFill">Auto-fill</button>
+                  </div>
+                  <div id="stt-url-hint" class="url-hint hidden"></div>
+                </div>
+
+                <!-- Accommodation Name -->
+                <div class="field-stack">
+                  <label for="in-stt-name" class="field-label" data-i18n="sttNameLabel">Accommodation Name</label>
+                  <input id="in-stt-name" type="text" class="text-input" placeholder="e.g. Sapphire Beach Condo, Mafolie Hotel…" autocomplete="off" />
+                </div>
+
+                <!-- Total Price -->
+                <div class="leg-row">
+                  <div>
+                    <label for="in-stay-stt" style="color: var(--text-secondary); font-weight: 500;" data-i18n="staySttLabel">Total Stay (8 nights)</label>
+                    <div id="stt-rate-meta" class="leg-sub tabular">Set to £0 if staying with family</div>
+                  </div>
+                  <div class="input-box price-prompt">
+                    <span class="cur-sym">£</span>
+                    <input id="in-stay-stt" data-field="stayStt" type="number" min="0" step="1" placeholder="Insert Price" />
+                  </div>
+                </div>
+
+                <!-- Free Cancellation Yes/No + Date -->
+                <div class="leg-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <span class="field-label" data-i18n="sttFreeCancelLbl">Free Cancellation?</span>
+                    <div class="mini-toggle-group" role="group" aria-label="Free Cancellation">
+                      <button type="button" class="mini-toggle-btn" data-stt-cancel="yes" data-i18n="btnYes">Yes</button>
+                      <button type="button" class="mini-toggle-btn active" data-stt-cancel="no" data-i18n="btnNo">No</button>
+                    </div>
+                  </div>
+                  <div id="stt-cancel-date-wrap" class="hidden" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <label for="in-stt-cancel-date" class="field-label" data-i18n="sttCancelUntilLbl">Free cancellation until</label>
+                    <input id="in-stt-cancel-date" type="date" class="text-input" style="width:auto; min-width:155px; padding:5px 8px;" min="2026-12-01" max="2027-05-18" />
+                  </div>
+                </div>
+
+                <!-- Who's Staying? -->
+                <div class="leg-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+                  <span class="field-label" data-i18n="sttGuestsTitle">Who is staying here?</span>
+                  <div class="split-selector" role="group" aria-label="St. Thomas Guests">
+                    <button type="button" class="split-btn active" data-stt-guests="mum" data-i18n="guestMum">Just Mum</button>
+                    <button type="button" class="split-btn" data-stt-guests="mum_aki" data-i18n="guestMumAki">Mum &amp; Aki</button>
+                    <button type="button" class="split-btn" data-stt-guests="all3" data-i18n="guestAll3">Mum, Aki &amp; Tory</button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Cost Split for St. Thomas -->
+                <div class="leg-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                    <span class="field-label" data-i18n="sttSplitTitle">St. Thomas Cost Split</span>
+                    <span id="stt-split-readout" class="tabular" style="font-size:0.72rem; font-weight:700; color:var(--accent-stay-text);">Aki: £0 · Mum: £0 · Tory: £0</span>
+                  </div>
+                  <div id="stt-split-pills" class="split-selector" role="group" aria-label="St. Thomas Cost Split"></div>
+
+                  <div id="stt-custom-split-box" class="custom-split-grid hidden">
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+                      <label for="in-stt-split-aki" style="font-size:0.7rem; font-weight:600;" data-i18n="splitAkiLbl">Aki %</label>
+                      <div class="input-box compact" style="margin-top:4px;">
+                        <input id="in-stt-split-aki" type="number" min="0" max="100" step="5" value="0" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+                      <label for="in-stt-split-mum" style="font-size:0.7rem; font-weight:600;" data-i18n="splitMumLbl">Mum %</label>
+                      <div class="input-box compact" style="margin-top:4px;">
+                        <input id="in-stt-split-mum" type="number" min="0" max="100" step="5" value="100" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+                      <label for="in-stt-split-tory" style="font-size:0.7rem; font-weight:600;" data-i18n="splitToryLbl">Tory %</label>
+                      <div class="input-box compact" style="margin-top:4px;">
+                        <input id="in-stt-split-tory" type="number" min="0" max="100" step="5" value="0" />
+                        <span>%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Footer: Lock / Edit + Quick Share + Clear + Listing Link -->
+              <div class="leg-footer" style="padding-top:8px; border-top:1px solid var(--border-subtle); flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button id="btn-stt-lock" type="button" class="btn-lock-primary">
+                    <span>🔒</span>
+                    <span data-i18n="btnLockStt">Lock In Details</span>
+                  </button>
+                  <button id="btn-stt-edit" type="button" class="btn-edit-unlock hidden">
+                    <span>✏️</span>
+                    <span data-i18n="btnEditStt">Edit Details</span>
+                  </button>
+                  <button id="btn-stt-share" type="button" class="btn-link-subtle">
+                    <span>🔗</span>
+                    <span data-i18n="btnSttShare">Share with Aki &amp; Mum</span>
+                  </button>
+                  <button id="btn-stt-clear" type="button" class="btn-clear-subtle hidden" data-i18n="btnClear">Clear</button>
+                </div>
+                <a id="stt-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden">View Listing ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="color: #34D399;">✓</span>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         TRANSLATIONS (ENGLISH & NATURAL FINNISH)
+         ====================================================================== */
+      const TRANSLATIONS = {
+        en: {
+          pageTitle: 'Miami & St. Thomas Trip Tracker (Beta) — May 2027',
+          appTitle: 'Miami & St. Thomas Trip Tracker',
+          appSubtitle: 'May 7 – May 18, 2027 · Aki, Mum & Tory',
+          themeDark: 'Dark',
+          themeLight: 'Light',
+          statusFallback: 'Test Snapshot · Ready for 00:00 UTC Auto-Update',
+          statusLive: 'Auto-Updated: {time}',
+          fxFetching: 'FX: Fetching live rates…',
+          fxLive: 'FX: Live (£1 = €{eur} · ${usd})',
+          fxFallback: 'FX: Fallback (£1 = €{eur} · ${usd})',
+          countdownLabel: 'Next 00:00 UTC check in',
+          btnSync: 'Check Latest Prices & FX',
+          heroKicker: 'Grand Total · Flights & Stays',
+          btnWhatsApp: 'Copy WhatsApp Summary',
+          btnShareLink: 'Copy Shareable Link',
+          nameAki: 'Aki',
+          nameMum: 'Mum',
+          nameTory: 'Tory',
+          rowFlights: 'Flights',
+          rowStay: 'Accommodation',
+          rowToMum: "To Mum's flight",
+          rowFromAki: 'From Aki',
+          donutTitle: 'Cost Breakdown',
+          donutMeta: 'Live share',
+          donutCenter: 'Total',
+          donutAki: 'Aki Flights',
+          donutMum: 'Mum Flights',
+          donutTory: 'Tory Flights',
+          donutStay: 'Accommodation',
+          akiTitle: "Aki's Flights",
+          akiRoute: 'London Heathrow ↔ Miami ↔ St. Thomas',
+          localTimesNote: 'All times shown are local to each airport',
+          leg1Title: 'Leg 1 · Fri 7 May · LHR → MIA',
+          akiLeg1Sub: 'Direct · 9h 35m · LHR Terminal 5',
+          leg2Title: 'Leg 2 · Mon 10 May · MIA → STT',
+          akiLeg2Sub: 'Direct · 2h 45m · Synced with Mum',
+          baseFare: 'Base Fare',
+          bagPlain: 'Checked Bag (+{fee})',
+          leg3Title: 'Leg 3 · Tue 18 May · STT → LHR',
+          leg3Detail: '<strong>AA2969 → BA208</strong> via MIA · 16:34 → 12:35 (+1)',
+          akiLeg3Sub: '1-stop MIA (2h 55m) · 15h 01m · Synced with Mum',
+          mumTitle: "Mum's Flights",
+          mumRoute: 'London Heathrow ↔ Miami ↔ St. Thomas',
+          mumInfo: 'Helsinki ↔ London flights are sorted separately with Mum.',
+          mumLeg1Sub: 'Direct · 9h 35m · LHR Terminal 5',
+          sameFlightAki: 'Same flight as Aki',
+          presetAvios: 'Avios Reward',
+          presetCash: 'Cash',
+          presetManual: 'Add Manually',
+          tagManual: 'Manual',
+          fareLabel: 'Fare',
+          syncedBase: 'Synced base fare:',
+          pillSynced: 'Synced',
+          pillDailySync: '↻ Updated daily · 00:00 UTC',
+          pillDailySyncTip: 'Auto-tracks this flight price every day at 00:00 UTC (midnight UK winter / 01:00 UK summer / 02:00–03:00 Finland / 16:00–17:00 LA)',
+          contribTitle: "Aki's contribution toward Mum's flights",
+          contribSub: 'Transfers from Mum → Aki',
+          toryTitle: "Tory's Flights",
+          toryRoute: 'Los Angeles ↔ Miami ↔ St. Thomas (2 AA Returns)',
+          connTitle: 'Connection Clear · 2h 34m layover in Miami (18 May)',
+          connBody: '<strong>AA592</strong> lands in MIA at <strong>15:46</strong> after US CBP pre-inspection in St. Thomas (domestic arrival in MIA), leaving <strong>2h 34m</strong> before <strong>AA2290</strong> departs at <strong>18:20</strong>.<br /><em>Tip:</em> Since these are two separate AA tickets, allow time to claim &amp; re-check luggage at MIA (bag-drop cutoff is typically 45 mins prior, ~17:35).',
+          t1Title: 'Ticket 1 · LAX ↔ MIA Return',
+          t1Out: 'Out: Fri 7 May · <strong>AA3013</strong> · 13:51 LAX → 22:00 MIA (5h 09m)',
+          t1Ret: 'Ret: Tue 18 May · <strong>AA2290</strong> · 18:20 MIA → 21:15 LAX (5h 55m)',
+          directBoth: 'Direct both ways · American Airlines',
+          baseReturnFare: 'Base Return Fare',
+          bagRt: 'Checked Bag (Round-Trip)',
+          t2Title: 'Ticket 2 · MIA ↔ STT Return',
+          t2Out: 'Out: Mon 10 May · <strong>AA2969</strong> · 12:45 MIA → 15:30 STT (2h 45m)',
+          sameFlight: 'Same flight as Aki & Mum',
+          t2Ret: 'Ret: Tue 18 May · <strong>AA592</strong> · 12:36 STT → 15:46 MIA (3h 10m)',
+          stayTitle: 'Accommodation',
+          staySub: 'Miami (Reserved · 3 nights) & St. Thomas (8 nights · Tory to add)',
+          staySubAdded: 'Miami (Reserved · 3 nights) & St. Thomas ({name} · 8 nights)',
+          staySubLocked: 'Miami (Reserved · 3 nights) & St. Thomas ({name} · Locked in)',
+          miamiTitle: 'Miami · 3 Nights · Fri 7 – Mon 10 May',
+          miamiProp: '<strong>Alea Miami — 2BR / 2Bath Luxury High-Rise</strong>',
+          miamiAddress: '230 NE 4th St, Downtown Miami · Check-in 16:00 (after BA207 arrives 14:20) · Check-out 11:00',
+          miamiCancel: '✓ Free cancellation until 6 Apr 2027',
+          miamiBadgeLocked: '🔒 Reserved · 10% Genius discount applied',
+          miamiBadgeEditing: 'Editing',
+          btnLockMiami: 'Lock In Price',
+          btnMiamiReset: 'Revert to {amt}',
+          toastMiamiLocked: 'Miami stay locked in!',
+          toastMiamiUnlocked: 'Miami stay unlocked for editing.',
+          toastMiamiReset: 'Miami price reverted to original reservation ({amt}).',
+          stayTotalLabel: 'Total Stay (3 nights)',
+          miamiRateMeta: '{perNight}/night · {perPerson}/person/night',
+          viewBooking: 'View on Booking.com ↗',
+          miamiSplitTitle: 'Miami Cost Split (All 3 staying)',
+          sttTitle: 'St. Thomas · 8 Nights · Mon 10 – Tue 18 May',
+          sttSub: 'Paste a link to auto-fill name & site, or enter details below',
+          sttSubFamily: 'Leave blank / {zero} if staying with family',
+          sttBadgePending: 'Tory to Add',
+          sttBadgeAdded: 'Option Added',
+          sttBadgeLocked: '🔒 Locked In',
+          btnLockStt: 'Lock In Details',
+          btnEditStt: 'Edit Details',
+          sttLockedGuestsLbl: 'Guests:',
+          sttLockedSplitLbl: 'Cost Split:',
+          sttUnnamedLocked: 'St. Thomas Accommodation',
+          sttFamilyLocked: 'Staying with family',
+          toastSttLocked: 'St. Thomas stay locked in!',
+          toastSttUnlocked: 'St. Thomas stay unlocked for editing.',
+          sttUrlLabel: 'Listing Link (Booking.com, Airbnb, Vrbo, Hotel)',
+          sttUrlPlaceholder: 'https://www.booking.com/... or airbnb.com/...',
+          btnAutoFill: 'Auto-fill',
+          sttNameLabel: 'Accommodation Name',
+          sttNamePlaceholder: 'e.g. Sapphire Beach Condo, Mafolie Hotel…',
+          sttPricePlaceholder: 'Insert Price',
+          sttHintExtracted: 'Detected {site} — auto-filled name from link. Booking sites block live price pulls, so please insert the price below.',
+          sttHintSiteOnly: 'Detected {site} link! Booking sites block live price pulls — enter the name, insert the price & cancellation below.',
+          sttHintInvalid: 'Please paste a full http(s) link (e.g. booking.com or airbnb.com).',
+          staySttLabel: 'Total Stay (8 nights)',
+          sttFreeCancelLbl: 'Free Cancellation?',
+          btnYes: 'Yes',
+          btnNo: 'No',
+          sttCancelUntilLbl: 'Free cancellation until',
+          sttCancelPillDate: '✓ Free cancellation until {date}',
+          sttCancelPillYes: '✓ Free cancellation (set date below)',
+          sttCancelPillNo: 'Non-refundable',
+          sttGuestsTitle: 'Who is staying here?',
+          guestMum: 'Just Mum',
+          guestMumAki: 'Mum & Aki',
+          guestAll3: 'Mum, Aki & Tory',
+          guestMumShort: 'Just Mum',
+          guestMumAkiShort: 'Mum & Aki',
+          guestAll3Short: 'Mum, Aki & Tory',
+          sttSplitTitle: 'St. Thomas Cost Split',
+          sttSplitMumOnly: 'Mum pays (100%)',
+          sttSplitMumAki: 'Mum & Aki (50/50)',
+          sttSplitAkiOnly: 'Aki covers (100%)',
+          splitTitle: 'Accommodation Cost Split',
+          splitEqual: 'Split 3 Ways (33%)',
+          splitAkiTory: 'Aki & Tory Cover (50/50)',
+          splitCustom: 'Custom %',
+          splitAkiLbl: 'Aki %',
+          splitMumLbl: 'Mum %',
+          splitToryLbl: 'Tory %',
+          btnSttShare: 'Share with Aki & Mum',
+          btnClear: 'Clear',
+          viewOnSite: 'View on {site} ↗',
+          viewListing: 'View Listing ↗',
+          toastSttCleared: 'St. Thomas stay cleared.',
+          toastWaCopied: 'WhatsApp summary copied!',
+          toastLinkCopied: 'Shareable link copied!',
+          toastCopyErr: 'Could not copy automatically.',
+          toastUpdatedBoth: 'Updated live flight prices & FX rates!',
+          toastUpdatedFx: 'Live FX updated · Using test flight snapshot.',
+          toastFallback: 'Using fallback FX & test flight snapshot.',
+          waTitle: '✈️ *Miami & St. Thomas Trip Tracker — May 2027*',
+          waDates: 'Dates: May 7 – May 18, 2027',
+          waAki: '🇬🇧 *Aki (London):*',
+          waMum: '🇫🇮 *Mum (London; HEL↔LON separate):*',
+          waTory: '🇺🇸 *Tory (Los Angeles):*',
+          waBag: ' w/ bag',
+          waConn: '✅ 18 May Miami layover: 2h 34m (15:46 → 18:20)',
+          waStay: '🏡 *Accommodation:*',
+          waMiamiStay: '• Miami (7–10 May, Alea Miami 2BR/2Bath — Reserved, free cancellation until 6 Apr 2027):',
+          waSttStay: '• St. Thomas (10–18 May):',
+          waSttStayNamed: '• St. Thomas (10–18 May, {name} · {guests} · {cancel}):',
+          waContrib: "🤝 Includes {amt} from Aki toward Mum's flights.",
+          waTotal: '💰 *Grand Total:*',
+          authSubtitle: 'Enter passcode to continue',
+          authPlaceholder: 'Enter family passcode',
+          authRemember: 'Remember this device',
+          authUnlock: 'Unlock Trip Tracker',
+          authErr: 'Incorrect passcode — please check capitalisation and try again.',
+          authShow: 'Show',
+          authHide: 'Hide',
+          btnLockApp: 'Lock',
+          toastUnlocked: 'Welcome! Trip tracker unlocked.',
+          toastLocked: 'Trip tracker locked.'
+        },
+        fi: {
+          pageTitle: 'Miami & St. Thomas -matkaseuranta (Beta) — Toukokuu 2027',
+          appTitle: 'Miami & St. Thomas -matkaseuranta',
+          appSubtitle: '7.–18.5.2027 · Aki, Äiti & Tory',
+          themeDark: 'Tumma',
+          themeLight: 'Vaalea',
+          statusFallback: 'Testitilanne · Valmis 00:00 UTC -päivitykseen',
+          statusLive: 'Päivitetty: {time}',
+          fxFetching: 'Kurssit: Haetaan live-kursseja…',
+          fxLive: 'Kurssit: Live (£1 = €{eur} · ${usd})',
+          fxFallback: 'Kurssit: Oletus (£1 = €{eur} · ${usd})',
+          countdownLabel: 'Seuraava 00:00 UTC -tarkistus:',
+          btnSync: 'Tarkista hinnat & kurssit',
+          heroKicker: 'Kokonaissumma · Lennot & majoitus',
+          btnWhatsApp: 'Kopioi WhatsApp-yhteenveto',
+          btnShareLink: 'Kopioi jakolinkki',
+          nameAki: 'Aki',
+          nameMum: 'Äiti',
+          nameTory: 'Tory',
+          rowFlights: 'Lennot',
+          rowStay: 'Majoitus',
+          rowToMum: 'Äidin lentoon',
+          rowFromAki: 'Akilta',
+          donutTitle: 'Kustannusjakauma',
+          donutMeta: 'Osuudet',
+          donutCenter: 'Yhteensä',
+          donutAki: 'Akin lennot',
+          donutMum: 'Äidin lennot',
+          donutTory: 'Toryn lennot',
+          donutStay: 'Majoitus',
+          akiTitle: 'Akin lennot',
+          akiRoute: 'Lontoo Heathrow ↔ Miami ↔ St. Thomas',
+          localTimesNote: 'Kaikki ajat ovat kunkin kentän paikallista aikaa',
+          leg1Title: 'Osuus 1 · Pe 7.5. · LHR → MIA',
+          akiLeg1Sub: 'Suora · 9t 35min · LHR Terminaali 5',
+          leg2Title: 'Osuus 2 · Ma 10.5. · MIA → STT',
+          akiLeg2Sub: 'Suora · 2t 45min · Synkronoitu Äidin kanssa',
+          baseFare: 'Perushinta',
+          bagPlain: 'Ruumaan menevä laukku (+{fee})',
+          leg3Title: 'Osuus 3 · Ti 18.5. · STT → LHR',
+          leg3Detail: '<strong>AA2969 → BA208</strong> (MIA) · 16:34 → 12:35 (+1)',
+          akiLeg3Sub: '1 välilasku MIA (2t 55min) · 15t 01min · Synkronoitu Äidin kanssa',
+          mumTitle: 'Äidin lennot',
+          mumRoute: 'Lontoo Heathrow ↔ Miami ↔ St. Thomas',
+          mumInfo: 'Helsinki ↔ Lontoo -lennot hoidetaan erikseen Äidin kanssa.',
+          mumLeg1Sub: 'Suora · 9t 35min · LHR Terminaali 5',
+          sameFlightAki: 'Sama lento kuin Akilla',
+          presetAvios: 'Avios-palkinto',
+          presetCash: 'Käteinen',
+          presetManual: 'Lisää käsin',
+          tagManual: 'Manuaalinen',
+          fareLabel: 'Hinta',
+          syncedBase: 'Synkronoitu perushinta:',
+          pillSynced: 'Synkronoitu',
+          pillDailySync: '↻ Päivittyy päivittäin 00:00 UTC',
+          pillDailySyncTip: 'Hakee tämän lennon hinnan automaattisesti päivittäin klo 00:00 UTC (02:00–03:00 Suomen aikaa)',
+          contribTitle: 'Akin osuus Äidin lennoista',
+          contribSub: 'Siirtyy Äidiltä → Akille',
+          toryTitle: 'Toryn lennot',
+          toryRoute: 'Los Angeles ↔ Miami ↔ St. Thomas (2 AA-menopaluuta)',
+          connTitle: 'Vaihto kunnossa · 2t 34min vaihtoaika Miamissa (18.5.)',
+          connBody: '<strong>AA592</strong> laskeutuu Miamiin klo <strong>15:46</strong> (US CBP -tarkastus tehdään jo St. Thomasissa, eli saapuminen on kotimaanlento), jolloin vaihtoaikaa jää <strong>2t 34min</strong> ennen <strong>AA2290</strong>-lennon lähtöä klo <strong>18:20</strong>.<br /><em>Vinkki:</em> Koska kyseessä on kaksi erillistä AA-lippua, varaa aikaa matkatavaroiden noutoon ja uudelleenlähetykseen Miamissa (bag drop sulkeutuu yleensä 45 min ennen lähtöä, n. 17:35).',
+          t1Title: 'Lippu 1 · LAX ↔ MIA menopaluu',
+          t1Out: 'Meno: Pe 7.5. · <strong>AA3013</strong> · 13:51 LAX → 22:00 MIA (5t 09min)',
+          t1Ret: 'Paluu: Ti 18.5. · <strong>AA2290</strong> · 18:20 MIA → 21:15 LAX (5t 55min)',
+          directBoth: 'Suorat lennot molempiin suuntiin · American Airlines',
+          baseReturnFare: 'Menopaluun perushinta',
+          bagRt: 'Ruumaan menevä laukku (menopaluu)',
+          t2Title: 'Lippu 2 · MIA ↔ STT menopaluu',
+          t2Out: 'Meno: Ma 10.5. · <strong>AA2969</strong> · 12:45 MIA → 15:30 STT (2t 45min)',
+          sameFlight: 'Sama lento kuin Akilla & Äidillä',
+          t2Ret: 'Paluu: Ti 18.5. · <strong>AA592</strong> · 12:36 STT → 15:46 MIA (3t 10min)',
+          stayTitle: 'Majoitus',
+          staySub: 'Miami (Varattu · 3 yötä) & St. Thomas (8 yötä · Tory lisää)',
+          staySubAdded: 'Miami (Varattu · 3 yötä) & St. Thomas ({name} · 8 yötä)',
+          staySubLocked: 'Miami (Varattu · 3 yötä) & St. Thomas ({name} · Lukittu)',
+          miamiTitle: 'Miami · 3 yötä · Pe 7.5. – Ma 10.5.',
+          miamiProp: '<strong>Alea Miami — 2 mh / 2 kph Luxury High-Rise</strong>',
+          miamiAddress: '230 NE 4th St, Downtown Miami · Sisäänkirjautuminen 16:00 (BA207 saapuu 14:20) · Uloskirjautuminen 11:00',
+          miamiCancel: '✓ Ilmainen peruutus 6.4.2027 asti',
+          miamiBadgeLocked: '🔒 Varattu · 10 % Genius-alennus käytössä',
+          miamiBadgeEditing: 'Muokataan',
+          btnLockMiami: 'Lukitse hinta',
+          btnMiamiReset: 'Palauta {amt}',
+          toastMiamiLocked: 'Miamin majoitus lukittu!',
+          toastMiamiUnlocked: 'Miamin majoitus avattu muokattavaksi.',
+          toastMiamiReset: 'Miamin hinta palautettu alkuperäiseen varaukseen ({amt}).',
+          stayTotalLabel: 'Yhteensä (3 yötä)',
+          miamiRateMeta: '{perNight}/yö · {perPerson}/hlö/yö',
+          viewBooking: 'Avaa Booking.comissa ↗',
+          miamiSplitTitle: 'Miamin kulujako (kaikki 3 majoittuvat)',
+          sttTitle: 'St. Thomas · 8 yötä · Ma 10.5. – Ti 18.5.',
+          sttSub: 'Liitä linkki nimen täyttämiseksi tai syötä tiedot alle',
+          sttSubFamily: 'Jätä tyhjäksi / {zero} jos yövytään perheen luona',
+          sttBadgePending: 'Tory lisää',
+          sttBadgeAdded: 'Vaihtoehto lisätty',
+          sttBadgeLocked: '🔒 Lukittu',
+          btnLockStt: 'Lukitse tiedot',
+          btnEditStt: 'Muokkaa tietoja',
+          sttLockedGuestsLbl: 'Majoittujat:',
+          sttLockedSplitLbl: 'Kulujako:',
+          sttUnnamedLocked: 'St. Thomas -majoitus',
+          sttFamilyLocked: 'Majoitus perheen luona',
+          toastSttLocked: 'St. Thomas -majoitus lukittu!',
+          toastSttUnlocked: 'St. Thomas -majoitus avattu muokattavaksi.',
+          sttUrlLabel: 'Majoituksen linkki (Booking.com, Airbnb, Vrbo, hotelli)',
+          sttUrlPlaceholder: 'https://www.booking.com/... tai airbnb.com/...',
+          btnAutoFill: 'Täytä linkistä',
+          sttNameLabel: 'Majoituksen nimi',
+          sttNamePlaceholder: 'esim. Sapphire Beach Condo, Mafolie Hotel…',
+          sttPricePlaceholder: 'Syötä hinta',
+          sttHintExtracted: 'Tunnistettu {site} — nimi täytetty linkistä. Sivustot estävät hintojen automaattihaun, joten syötä hinta alle.',
+          sttHintSiteOnly: 'Tunnistettu {site}-linkki! Sivustot estävät hintojen automaattihaun — syötä nimi, hinta & peruutusehto alle.',
+          sttHintInvalid: 'Liitä täydellinen http(s)-linkki (esim. booking.com tai airbnb.com).',
+          staySttLabel: 'Yhteensä (8 yötä)',
+          sttFreeCancelLbl: 'Ilmainen peruutus?',
+          btnYes: 'Kyllä',
+          btnNo: 'Ei',
+          sttCancelUntilLbl: 'Ilmainen peruutus asti',
+          sttCancelPillDate: '✓ Ilmainen peruutus {date} asti',
+          sttCancelPillYes: '✓ Ilmainen peruutus (valitse päivä)',
+          sttCancelPillNo: 'Ei ilmaista peruutusta',
+          sttGuestsTitle: 'Ketkä majoittuvat tässä?',
+          guestMum: 'Vain Äiti',
+          guestMumAki: 'Äiti & Aki',
+          guestAll3: 'Äiti, Aki & Tory',
+          guestMumShort: 'Vain Äiti',
+          guestMumAkiShort: 'Äiti & Aki',
+          guestAll3Short: 'Äiti, Aki & Tory',
+          sttSplitTitle: 'St. Thomasin kulujako',
+          sttSplitMumOnly: 'Äiti maksaa (100 %)',
+          sttSplitMumAki: 'Äiti & Aki (50/50)',
+          sttSplitAkiOnly: 'Aki maksaa (100 %)',
+          splitTitle: 'Majoituksen kulujako',
+          splitEqual: 'Tasan kolmeen (33 %)',
+          splitAkiTory: 'Aki & Tory maksavat (50/50)',
+          splitCustom: 'Oma jako %',
+          splitAkiLbl: 'Aki %',
+          splitMumLbl: 'Äiti %',
+          splitToryLbl: 'Tory %',
+          btnSttShare: 'Jaa linkki Akille & Äidille',
+          btnClear: 'Tyhjennä',
+          viewOnSite: 'Avaa ({site}) ↗',
+          viewListing: 'Avaa kohde ↗',
+          toastSttCleared: 'St. Thomas -majoitus tyhjennetty.',
+          toastWaCopied: 'WhatsApp-yhteenveto kopioitu!',
+          toastLinkCopied: 'Jakolinkki kopioitu!',
+          toastCopyErr: 'Kopiointi ei onnistunut automaattisesti.',
+          toastUpdatedBoth: 'Lentohinnat & valuuttakurssit päivitetty!',
+          toastUpdatedFx: 'Live-kurssit päivitetty · Käytössä testitilanne.',
+          toastFallback: 'Käytössä oletuskurssit & testitilanne.',
+          waTitle: '✈️ *Miami & St. Thomas -matkaseuranta — Toukokuu 2027*',
+          waDates: 'Ajankohta: 7.–18.5.2027',
+          waAki: '🇬🇧 *Aki (Lontoo):*',
+          waMum: '🇫🇮 *Äiti (Lontoo; HEL↔LON erikseen):*',
+          waTory: '🇺🇸 *Tory (Los Angeles):*',
+          waBag: ' sis. laukku',
+          waConn: '✅ 18.5. vaihto Miamissa: 2t 34min (15:46 → 18:20)',
+          waStay: '🏡 *Majoitus:*',
+          waMiamiStay: '• Miami (7.–10.5., Alea Miami 2 mh/2 kph — Varattu, ilmainen peruutus 6.4.2027 asti):',
+          waSttStay: '• St. Thomas (10.–18.5.):',
+          waSttStayNamed: '• St. Thomas (10.–18.5., {name} · {guests} · {cancel}):',
+          waContrib: '🤝 Sisältää {amt} Akilta Äidin lentoihin.',
+          waTotal: '💰 *Kokonaissumma:*',
+          authSubtitle: 'Syötä salasana jatkaaksesi',
+          authPlaceholder: 'Syötä perheen salasana',
+          authRemember: 'Muista tämä laite',
+          authUnlock: 'Avaa matkaseuranta',
+          authErr: 'Väärä salasana — tarkista isot ja pienet kirjaimet ja yritä uudelleen.',
+          authShow: 'Näytä',
+          authHide: 'Piilota',
+          btnLockApp: 'Lukitse',
+          toastUnlocked: 'Tervetuloa! Matkaseuranta avattu.',
+          toastLocked: 'Matkaseuranta lukittu.'
+        }
+      };
+
+      /* ======================================================================
+         STATE & DEFAULTS (ALL STORED IN GBP BASE)
+         ====================================================================== */
+      const DEFAULTS = {
+        lang: 'en',
+        currency: 'GBP',
+        fxEur: 1.20,
+        fxUsd: 1.30,
+        // Flight Base Fares (GBP)
+        akiLhrMia: 95,
+        akiLhrMode: 'avios',   // 'avios' | 'manual'
+        mumLhrMia: 95,
+        mumLhrMode: 'avios',   // 'avios' | 'cash' | 'manual'
+        miaSttBase: 144,       // AA2969 (Mon 10 May)
+        sttLhrBase: 266,       // AA2969 -> BA208 (Tue 18 May)
+        toryLaxMiaBase: 237,   // AA3013 / AA2290 Return
+        toryMiaSttBase: 351,   // AA2969 / AA592 Return
+        // Bag Fees (GBP)
+        bagMiaSttFee: 43,
+        bagSttLhrFee: 64,
+        bagToryLaxMiaFee: 62,
+        bagToryMiaSttFee: 78,
+        // Bag Toggles
+        bagAkiMiaStt: true,
+        bagAkiSttLhr: true,
+        bagMumMiaStt: true,
+        bagMumSttLhr: true,
+        bagToryLaxMia: false,
+        bagToryMiaStt: false,
+        // Aki contribution to Mum
+        akiContribMum: 0,
+        // Accommodation — Miami
+        stayMiami: 822,
+        miamiLocked: true,
+        staySplitMode: 'equal', // 'equal' | 'aki_tory' | 'custom'
+        splitAkiPct: 34,
+        splitMumPct: 33,
+        splitToryPct: 33,
+        // Accommodation — St. Thomas (Tory's Builder)
+        stayStt: 0,
+        sttName: '',
+        sttUrl: '',
+        sttFreeCancel: false,
+        sttCancelDate: '',
+        sttGuests: 'mum',         // 'mum' | 'mum_aki' | 'all3'
+        sttSplitMode: 'mum_only', // 'mum_only' | 'mum_aki' | 'equal' | 'aki_tory' | 'aki_only' | 'custom'
+        sttSplitAkiPct: 0,
+        sttSplitMumPct: 100,
+        sttSplitToryPct: 0,
+        sttLocked: false
+      };
+
+      let state = { ...DEFAULTS };
+      let fxState = 'fetching'; // 'fetching' | 'live' | 'fallback'
+      let pricesState = 'fallback'; // 'fallback' | 'live'
+      let pricesUpdatedAt = '';
+      let deltas = {
+        miaSttBase: null,
+        sttLhrBase: null,
+        toryLaxMiaBase: null,
+        toryMiaSttBase: null
+      };
+      let toastTimer = null;
+
+      /* ======================================================================
+         TRANSLATION HELPERS
+         ====================================================================== */
+      function tr(key, vars = {}) {
+        const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+        let text = dict[key] !== undefined ? dict[key] : (TRANSLATIONS.en[key] || key);
+        Object.keys(vars).forEach((k) => {
+          text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+        });
+        return text;
+      }
+
+      function initLang() {
+        let saved = null;
+        try { saved = localStorage.getItem('trip_tracker_lang'); } catch (e) {}
+        if (saved === 'en' || saved === 'fi') {
+          state.lang = saved;
+        }
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = state.lang;
+        document.title = tr('pageTitle');
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          el.textContent = tr(el.dataset.i18n);
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          el.innerHTML = tr(el.dataset.i18nHtml);
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          el.title = tr(el.dataset.i18nTitle);
+        });
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === state.lang);
+        });
+
+        // Placeholders
+        const urlIn = document.getElementById('in-stt-url');
+        const nameIn = document.getElementById('in-stt-name');
+        const miamiPriceIn = document.getElementById('in-stay-miami');
+        const sttPriceIn = document.getElementById('in-stay-stt');
+        const authIn = document.getElementById('auth-input');
+        if (urlIn) urlIn.placeholder = tr('sttUrlPlaceholder');
+        if (nameIn) nameIn.placeholder = tr('sttNamePlaceholder');
+        if (miamiPriceIn) miamiPriceIn.placeholder = tr('sttPricePlaceholder');
+        if (sttPriceIn) sttPriceIn.placeholder = tr('sttPricePlaceholder');
+        if (authIn) authIn.placeholder = tr('authPlaceholder');
+
+        updateAuthVisButton();
+        updateThemeButtonText();
+        updateSyncLabels();
+      }
+
+      /* ======================================================================
+         URL HASH STATE ENCODING / DECODING (UTF-8 SAFE)
+         ====================================================================== */
+      function encodeStateUtf8(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return encodeURIComponent(btoa(bin));
+      }
+
+      function decodeStateUtf8(rawEncoded) {
+        const bin = atob(decodeURIComponent(rawEncoded));
+        try {
+          const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+          return JSON.parse(new TextDecoder().decode(bytes));
+        } catch (e) {
+          return JSON.parse(bin);
+        }
+      }
+
+      function loadFromHash() {
+        try {
+          const hash = window.location.hash;
+          if (!hash || !hash.startsWith('#state=')) return;
+          const parsed = decodeStateUtf8(hash.slice(7));
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(DEFAULTS).forEach((k) => {
+              if (parsed[k] !== undefined && typeof parsed[k] === typeof DEFAULTS[k]) {
+                state[k] = parsed[k];
+              }
+            });
+          }
+        } catch (err) {
+          // Ignore malformed hash
+        }
+      }
+
+      function buildShareUrl() {
+        return window.location.href.split('#')[0] + '#state=' + encodeStateUtf8(state);
+      }
+
+      /* ======================================================================
+         ST. THOMAS SMART URL PARSER & DATE FORMATTING
+         ====================================================================== */
+      function normalizeSafeUrl(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return '';
+        const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : ('https://' + trimmed);
+        try {
+          const u = new URL(withProto);
+          if (u.protocol === 'http:' || u.protocol === 'https:') {
+            return u.href;
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      function toTitleCase(slug) {
+        const minor = new Set(['of', 'in', 'at', 'by', 'to', 'and', 'the', 'on', 'for', 'with', 'near', 'from']);
+        return slug
+          .split(/[-_+]+/)
+          .filter(Boolean)
+          .map((w, idx) => {
+            const lower = w.toLowerCase();
+            if (/^\d+br$/i.test(lower)) return lower.toUpperCase();
+            if (idx > 0 && minor.has(lower)) return lower;
+            return lower.charAt(0).toUpperCase() + lower.slice(1);
+          })
+          .join(' ');
+      }
+
+      function parseAccommodationUrl(raw) {
+        const safeUrl = normalizeSafeUrl(raw);
+        if (!safeUrl) return null;
+        const u = new URL(safeUrl);
+        const host = u.hostname.replace(/^www\./i, '').toLowerCase();
+        const path = u.pathname;
+
+        let site = host;
+        if (host.includes('booking.com')) site = 'Booking.com';
+        else if (host.includes('airbnb.')) site = 'Airbnb';
+        else if (host.includes('vrbo.com')) site = 'Vrbo';
+        else if (host.includes('expedia.')) site = 'Expedia';
+        else if (host.includes('hotels.com')) site = 'Hotels.com';
+        else if (host.includes('tripadvisor.')) site = 'Tripadvisor';
+        else if (host.includes('marriott.')) site = 'Marriott';
+        else if (host.includes('hilton.')) site = 'Hilton';
+        else if (host.includes('hyatt.')) site = 'Hyatt';
+
+        let extractedName = '';
+        // Booking.com: /hotel/vi/bolongo-bay-beach-resort.en-gb.html
+        const bookingMatch = path.match(/\/hotel\/[a-z]{2}\/([^/.]+)/i);
+        if (bookingMatch && bookingMatch[1]) {
+          extractedName = toTitleCase(decodeURIComponent(bookingMatch[1]));
+        } else {
+          // Expedia / Hotels.com: /St-Thomas-Hotels-Point-Pleasant-Resort.h12345.Hotel-Information
+          const expediaMatch = path.match(/Hotels-([^/.]+)\.h\d+/i);
+          if (expediaMatch && expediaMatch[1]) {
+            extractedName = toTitleCase(decodeURIComponent(expediaMatch[1]));
+          } else if (host.includes('tripadvisor.')) {
+            const taMatch = path.match(/Reviews-([^-]+(?:-[^-]+)*?)-[^-]+\.html/i);
+            if (taMatch && taMatch[1]) {
+              extractedName = toTitleCase(decodeURIComponent(taMatch[1]));
+            }
+          }
+        }
+
+        return { safeUrl, site, extractedName };
+      }
+
+      function formatIsoDate(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+        const parts = isoStr.split('-').map(Number);
+        const [y, m, d] = parts;
+        if (state.lang === 'fi') {
+          return `${d}.${m}.${y}`;
+        }
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${d} ${months[m - 1] || ''} ${y}`;
+      }
+
+      function getRelevantSttSplits(guests) {
+        if (guests === 'mum') {
+          return [
+            { key: 'mum_only', labelKey: 'sttSplitMumOnly' },
+            { key: 'aki_only', labelKey: 'sttSplitAkiOnly' },
+            { key: 'aki_tory', labelKey: 'splitAkiTory' },
+            { key: 'equal', labelKey: 'splitEqual' },
+            { key: 'custom', labelKey: 'splitCustom' }
+          ];
+        }
+        if (guests === 'mum_aki') {
+          return [
+            { key: 'mum_aki', labelKey: 'sttSplitMumAki' },
+            { key: 'aki_only', labelKey: 'sttSplitAkiOnly' },
+            { key: 'aki_tory', labelKey: 'splitAkiTory' },
+            { key: 'equal', labelKey: 'splitEqual' },
+            { key: 'custom', labelKey: 'splitCustom' }
+          ];
+        }
+        return [
+          { key: 'equal', labelKey: 'splitEqual' },
+          { key: 'aki_tory', labelKey: 'splitAkiTory' },
+          { key: 'aki_only', labelKey: 'sttSplitAkiOnly' },
+          { key: 'custom', labelKey: 'splitCustom' }
+        ];
+      }
+
+      function getDefaultSplitForGuests(guests) {
+        if (guests === 'mum') return 'mum_only';
+        if (guests === 'mum_aki') return 'mum_aki';
+        return 'equal';
+      }
+
+      /* ======================================================================
+         DARK MODE (localStorage + prefers-color-scheme)
+         ====================================================================== */
+      function updateThemeButtonText() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const iconText = isDark ? '☀️' : '🌙';
+        const labelText = isDark ? tr('themeLight') : tr('themeDark');
+        const pairs = [
+          ['theme-icon', 'theme-label'],
+          ['auth-theme-icon', 'auth-theme-label']
+        ];
+        pairs.forEach(([iId, lId]) => {
+          const icon = document.getElementById(iId);
+          const label = document.getElementById(lId);
+          if (icon && label) {
+            icon.textContent = iconText;
+            label.textContent = labelText;
+          }
+        });
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        updateThemeButtonText();
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem('trip_tracker_theme'); } catch (e) {}
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('trip_tracker_theme', next); } catch (e) {}
+      }
+
+      /* ======================================================================
+         FAMILY PASSCODE GATE
+         ====================================================================== */
+      const AUTH_STORAGE_KEY = 'trip_tracker_auth_v2';
+      const PASSCODE_SHIFTED = [85, 106, 119, 109, 106, 87, 106, 110, 120, 120, 122, 55, 53, 55, 60, 38];
+
+      function verifyPasscode(raw) {
+        const val = (raw || '').trim();
+        if (val.length !== PASSCODE_SHIFTED.length) return false;
+        for (let i = 0; i < PASSCODE_SHIFTED.length; i++) {
+          if (val.charCodeAt(i) + 5 !== PASSCODE_SHIFTED[i]) return false;
+        }
+        return true;
+      }
+
+      function updateAuthVisButton() {
+        const inp = document.getElementById('auth-input');
+        const btn = document.getElementById('btn-auth-vis');
+        if (inp && btn) {
+          btn.textContent = inp.type === 'password' ? tr('authShow') : tr('authHide');
+        }
+      }
+
+      function setUnlockedUi(unlocked) {
+        document.body.classList.toggle('is-locked', !unlocked);
+        const gate = document.getElementById('auth-gate');
+        if (gate) gate.classList.toggle('hidden', unlocked);
+      }
+
+      function initAuth() {
+        let authed = false;
+        try {
+          authed = localStorage.getItem(AUTH_STORAGE_KEY) === 'ok' || sessionStorage.getItem(AUTH_STORAGE_KEY) === 'ok';
+        } catch (e) {}
+        setUnlockedUi(authed);
+        if (!authed) {
+          const inp = document.getElementById('auth-input');
+          if (inp) setTimeout(() => inp.focus(), 60);
+        }
+      }
+
+      /* ======================================================================
+         CURRENCY & FORMATTING HELPERS
+         ====================================================================== */
+      function getRate(cur) {
+        if (cur === 'EUR') return state.fxEur;
+        if (cur === 'USD') return state.fxUsd;
+        return 1;
+      }
+
+      function getSym(cur) {
+        if (cur === 'EUR') return '€';
+        if (cur === 'USD') return '$';
+        return '£';
+      }
+
+      function fromGbp(gbp, cur = state.currency) {
+        return gbp * getRate(cur);
+      }
+
+      function toGbp(val, cur = state.currency) {
+        const r = getRate(cur);
+        return r > 0 ? val / r : val;
+      }
+
+      function fmt(gbp, cur = state.currency) {
+        const v = fromGbp(gbp, cur);
+        const abs = Math.round(Math.abs(v)).toLocaleString('en-GB');
+        return (v < 0 ? '-' : '') + getSym(cur) + abs;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast(tr('toastCopyErr'));
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ======================================================================
+         LIVE FX (FRANKFURTER V1) & DAILY SNAPSHOT (./prices.json)
+         ====================================================================== */
+      function updateSyncLabels() {
+        const pill = document.getElementById('status-pill');
+        const statusText = document.getElementById('status-text');
+        const fxEl = document.getElementById('fx-status');
+
+        if (pricesState === 'live') {
+          pill.className = 'status-pill live';
+          statusText.textContent = tr('statusLive', { time: pricesUpdatedAt || 'Today 00:00 UTC' });
+        } else {
+          pill.className = 'status-pill fallback';
+          statusText.textContent = tr('statusFallback');
+        }
+
+        if (fxState === 'live') {
+          fxEl.textContent = tr('fxLive', { eur: state.fxEur.toFixed(2), usd: state.fxUsd.toFixed(2) });
+        } else if (fxState === 'fallback') {
+          fxEl.textContent = tr('fxFallback', { eur: state.fxEur.toFixed(2), usd: state.fxUsd.toFixed(2) });
+        } else {
+          fxEl.textContent = tr('fxFetching');
+        }
+      }
+
+      async function fetchLiveFx() {
+        try {
+          const res = await fetch('https://api.frankfurter.dev/v1/latest?base=GBP&symbols=EUR,USD', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.rates && typeof data.rates.EUR === 'number' && typeof data.rates.USD === 'number') {
+            state.fxEur = Number(data.rates.EUR.toFixed(2));
+            state.fxUsd = Number(data.rates.USD.toFixed(2));
+            fxState = 'live';
+            updateSyncLabels();
+            render();
+            return true;
+          }
+          throw new Error('Unexpected FX response');
+        } catch (err) {
+          fxState = 'fallback';
+          updateSyncLabels();
+          return false;
+        }
+      }
+
+      async function fetchPricesJson() {
+        try {
+          const res = await fetch('./prices.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('No prices.json');
+          const data = await res.json();
+          if (data && data.flights) {
+            const applyLeg = (jsonKey, stateKey) => {
+              const item = data.flights[jsonKey];
+              if (item && typeof item.price_gbp === 'number') {
+                state[stateKey] = item.price_gbp;
+                deltas[stateKey] = typeof item.previous_price_gbp === 'number'
+                  ? item.price_gbp - item.previous_price_gbp
+                  : null;
+              }
+            };
+            applyLeg('mia_stt', 'miaSttBase');
+            applyLeg('stt_lhr', 'sttLhrBase');
+            applyLeg('tory_lax_mia', 'toryLaxMiaBase');
+            applyLeg('tory_mia_stt', 'toryMiaSttBase');
+
+            pricesState = 'live';
+            pricesUpdatedAt = data.updated_at || 'Today 00:00 UTC';
+            updateSyncLabels();
+            render();
+            return true;
+          }
+          throw new Error('Invalid prices.json');
+        } catch (err) {
+          pricesState = 'fallback';
+          updateSyncLabels();
+          render();
+          return false;
+        }
+      }
+
+      function updateUtcCountdown() {
+        const now = new Date();
+        const nextUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
+        const sec = Math.max(0, Math.floor((nextUtc - now.getTime()) / 1000));
+        const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        document.getElementById('utc-countdown').textContent = `${h}h ${m}m ${s}s`;
+      }
+
+      /* ======================================================================
+         CALCULATIONS
+         ====================================================================== */
+      function compute() {
+        const akiMiaStt = state.miaSttBase + (state.bagAkiMiaStt ? state.bagMiaSttFee : 0);
+        const akiSttLhr = state.sttLhrBase + (state.bagAkiSttLhr ? state.bagSttLhrFee : 0);
+        const akiFlights = state.akiLhrMia + akiMiaStt + akiSttLhr;
+
+        const mumMiaStt = state.miaSttBase + (state.bagMumMiaStt ? state.bagMiaSttFee : 0);
+        const mumSttLhr = state.sttLhrBase + (state.bagMumSttLhr ? state.bagSttLhrFee : 0);
+        const mumFlights = state.mumLhrMia + mumMiaStt + mumSttLhr;
+
+        const toryLaxMia = state.toryLaxMiaBase + (state.bagToryLaxMia ? state.bagToryLaxMiaFee : 0);
+        const toryMiaStt = state.toryMiaSttBase + (state.bagToryMiaStt ? state.bagToryMiaSttFee : 0);
+        const toryFlights = toryLaxMia + toryMiaStt;
+
+        // Miami Split
+        let miamiAki = 0, miamiMum = 0, miamiTory = 0;
+        if (state.stayMiami > 0) {
+          if (state.staySplitMode === 'equal') {
+            miamiAki = state.stayMiami / 3;
+            miamiMum = state.stayMiami / 3;
+            miamiTory = state.stayMiami / 3;
+          } else if (state.staySplitMode === 'aki_tory') {
+            miamiAki = state.stayMiami / 2;
+            miamiMum = 0;
+            miamiTory = state.stayMiami / 2;
+          } else {
+            const sumPct = Math.max(1, state.splitAkiPct + state.splitMumPct + state.splitToryPct);
+            miamiAki = state.stayMiami * (state.splitAkiPct / sumPct);
+            miamiMum = state.stayMiami * (state.splitMumPct / sumPct);
+            miamiTory = state.stayMiami * (state.splitToryPct / sumPct);
+          }
+        }
+
+        // St. Thomas Split
+        let sttAki = 0, sttMum = 0, sttTory = 0;
+        if (state.stayStt > 0) {
+          if (state.sttSplitMode === 'mum_only') {
+            sttMum = state.stayStt;
+          } else if (state.sttSplitMode === 'mum_aki') {
+            sttAki = state.stayStt / 2;
+            sttMum = state.stayStt / 2;
+          } else if (state.sttSplitMode === 'equal') {
+            sttAki = state.stayStt / 3;
+            sttMum = state.stayStt / 3;
+            sttTory = state.stayStt / 3;
+          } else if (state.sttSplitMode === 'aki_tory') {
+            sttAki = state.stayStt / 2;
+            sttTory = state.stayStt / 2;
+          } else if (state.sttSplitMode === 'aki_only') {
+            sttAki = state.stayStt;
+          } else {
+            const sumPct = Math.max(1, state.sttSplitAkiPct + state.sttSplitMumPct + state.sttSplitToryPct);
+            sttAki = state.stayStt * (state.sttSplitAkiPct / sumPct);
+            sttMum = state.stayStt * (state.sttSplitMumPct / sumPct);
+            sttTory = state.stayStt * (state.sttSplitToryPct / sumPct);
+          }
+        }
+
+        const stayTotal = state.stayMiami + state.stayStt;
+        const stayAki = miamiAki + sttAki;
+        const stayMum = miamiMum + sttMum;
+        const stayTory = miamiTory + sttTory;
+
+        const akiNet = akiFlights + stayAki + state.akiContribMum;
+        const mumNet = Math.max(0, mumFlights + stayMum - state.akiContribMum);
+        const toryNet = toryFlights + stayTory;
+        const grandTotal = akiFlights + mumFlights + toryFlights + stayTotal;
+
+        return {
+          akiMiaStt, akiSttLhr, akiFlights,
+          mumMiaStt, mumSttLhr, mumFlights,
+          toryLaxMia, toryMiaStt, toryFlights,
+          miamiAki, miamiMum, miamiTory,
+          sttAki, sttMum, sttTory,
+          stayTotal, stayAki, stayMum, stayTory,
+          akiNet, mumNet, toryNet, grandTotal
+        };
+      }
+
+      /* ======================================================================
+         RENDERING
+         ====================================================================== */
+      function renderDelta(id, deltaGbp) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (deltaGbp === null || deltaGbp === 0) {
+          el.classList.add('hidden');
+          return;
+        }
+        el.classList.remove('hidden');
+        if (deltaGbp < 0) {
+          el.className = 'delta-pill delta-down';
+          el.textContent = `↓ ${fmt(Math.abs(deltaGbp))}`;
+        } else {
+          el.className = 'delta-pill delta-up';
+          el.textContent = `↑ ${fmt(deltaGbp)}`;
+        }
+      }
+
+      function renderDonut(t) {
+        const items = [
+          { label: tr('donutAki'), val: t.akiFlights + state.akiContribMum, color: 'var(--accent-aki)' },
+          { label: tr('donutMum'), val: Math.max(0, t.mumFlights - state.akiContribMum), color: 'var(--accent-mum)' },
+          { label: tr('donutTory'), val: t.toryFlights, color: 'var(--accent-tory)' },
+          { label: tr('donutStay'), val: t.stayTotal, color: 'var(--accent-stay)' }
+        ];
+
+        const total = Math.max(1, items.reduce((acc, i) => acc + i.val, 0));
+        const r = 60;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        const segGroup = document.getElementById('donut-segments');
+        const legend = document.getElementById('donut-legend');
+        segGroup.innerHTML = '';
+        legend.innerHTML = '';
+
+        items.forEach((item) => {
+          const frac = item.val / total;
+          const dash = frac * circ;
+          const pct = Math.round(frac * 100);
+
+          if (item.val > 0) {
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', '80');
+            c.setAttribute('cy', '80');
+            c.setAttribute('r', String(r));
+            c.setAttribute('fill', 'none');
+            c.setAttribute('stroke', item.color);
+            c.setAttribute('stroke-width', '20');
+            c.setAttribute('stroke-dasharray', `${Math.max(0, dash - 2)} ${circ}`);
+            c.setAttribute('stroke-dashoffset', String(-offset));
+            c.style.transition = 'stroke-dasharray 0.3s ease, stroke-dashoffset 0.3s ease';
+            segGroup.appendChild(c);
+            offset += dash;
+          }
+
+          const row = document.createElement('div');
+          row.className = 'legend-row';
+          row.innerHTML = `
+            <span class="legend-name">
+              <span class="dot" style="background:${item.color}; width:8px; height:8px;"></span>
+              <span>${item.label}</span>
+            </span>
+            <span>
+              <span class="legend-val">${fmt(item.val)}</span>
+              <span class="legend-pct">${pct}%</span>
+            </span>
+          `;
+          legend.appendChild(row);
+        });
+
+        document.getElementById('donut-center-val').textContent = fmt(t.grandTotal);
+      }
+
+      function render() {
+        const t = compute();
+        const sym = getSym(state.currency);
+
+        // Currency buttons
+        document.querySelectorAll('.cur-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.cur === state.currency);
+        });
+
+        // FX inputs
+        const fxEurEl = document.getElementById('fx-eur');
+        const fxUsdEl = document.getElementById('fx-usd');
+        if (document.activeElement !== fxEurEl) fxEurEl.value = state.fxEur.toFixed(2);
+        if (document.activeElement !== fxUsdEl) fxUsdEl.value = state.fxUsd.toFixed(2);
+
+        // Currency symbols & inline GBP tags
+        document.querySelectorAll('.cur-sym').forEach((el) => { el.textContent = sym; });
+        document.querySelectorAll('[data-gbp]').forEach((el) => {
+          el.textContent = fmt(Number(el.dataset.gbp));
+        });
+
+        // Dynamic bag labels
+        document.getElementById('lbl-bag-aki-mia-stt').textContent = tr('bagPlain', { fee: fmt(state.bagMiaSttFee) });
+        document.getElementById('lbl-bag-aki-stt-lhr').textContent = tr('bagPlain', { fee: fmt(state.bagSttLhrFee) });
+        document.getElementById('lbl-bag-mum-mia-stt').textContent = tr('bagPlain', { fee: fmt(state.bagMiaSttFee) });
+        document.getElementById('lbl-bag-mum-stt-lhr').textContent = tr('bagPlain', { fee: fmt(state.bagSttLhrFee) });
+
+        // Numeric inputs
+        document.querySelectorAll('input[type="number"][data-field]').forEach((input) => {
+          if (document.activeElement !== input) {
+            if ((input.dataset.field === 'stayStt' || input.dataset.field === 'stayMiami') && state[input.dataset.field] === 0) {
+              input.value = '';
+            } else {
+              input.value = Math.round(fromGbp(state[input.dataset.field]));
+            }
+          }
+        });
+
+        // Checkboxes
+        document.getElementById('bag-aki-mia-stt').checked = state.bagAkiMiaStt;
+        document.getElementById('bag-aki-stt-lhr').checked = state.bagAkiSttLhr;
+        document.getElementById('bag-mum-mia-stt').checked = state.bagMumMiaStt;
+        document.getElementById('bag-mum-stt-lhr').checked = state.bagMumSttLhr;
+        document.getElementById('bag-tory-lax-mia').checked = state.bagToryLaxMia;
+        document.getElementById('bag-tory-mia-stt').checked = state.bagToryMiaStt;
+
+        // Aki LHR preset & manual buttons
+        document.querySelectorAll('[data-aki-preset]').forEach((btn) => {
+          btn.classList.toggle('active', state.akiLhrMode === 'avios' && Math.round(state.akiLhrMia) === Number(btn.dataset.akiPreset));
+        });
+        document.querySelectorAll('[data-aki-manual]').forEach((btn) => {
+          btn.classList.toggle('active', state.akiLhrMode === 'manual');
+        });
+        document.getElementById('aki-lhr-tag').textContent =
+          state.akiLhrMode === 'manual' ? tr('tagManual') : tr('presetAvios');
+
+        // Mum LHR preset & manual buttons
+        document.querySelectorAll('[data-mum-preset]').forEach((btn) => {
+          const val = Number(btn.dataset.mumPreset);
+          const isMatch = (val === 95 && state.mumLhrMode === 'avios') || (val === 449 && state.mumLhrMode === 'cash');
+          btn.classList.toggle('active', isMatch && Math.round(state.mumLhrMia) === val);
+        });
+        document.querySelectorAll('[data-mum-manual]').forEach((btn) => {
+          btn.classList.toggle('active', state.mumLhrMode === 'manual');
+        });
+        document.getElementById('mum-lhr-tag').textContent =
+          state.mumLhrMode === 'manual'
+            ? tr('tagManual')
+            : (state.mumLhrMode === 'cash' ? tr('presetCash') : tr('presetAvios'));
+
+        // Contribution slider
+        document.getElementById('slider-contrib').value = state.akiContribMum;
+        document.getElementById('lbl-contrib').textContent = fmt(state.akiContribMum);
+
+        // Hero Banner
+        document.getElementById('hero-cur-tag').textContent = state.currency;
+        document.getElementById('hero-total').textContent = fmt(t.grandTotal);
+        document.getElementById('hero-alt-curs').innerHTML =
+          `<span>${fmt(t.grandTotal, 'GBP')} GBP</span> · <span>${fmt(t.grandTotal, 'EUR')} EUR</span> · <span>${fmt(t.grandTotal, 'USD')} USD</span>`;
+
+        // Summary Cards
+        document.getElementById('sum-aki-net').textContent = fmt(t.akiNet);
+        document.getElementById('sum-aki-native').textContent = `${fmt(t.akiNet, 'GBP')} GBP`;
+        document.getElementById('sum-aki-flights').textContent = fmt(t.akiFlights);
+        document.getElementById('sum-aki-stay').textContent = fmt(t.stayAki);
+        document.getElementById('sum-aki-contrib-row').classList.toggle('hidden', state.akiContribMum === 0);
+        document.getElementById('sum-aki-contrib').textContent = `+${fmt(state.akiContribMum)}`;
+
+        document.getElementById('sum-mum-net').textContent = fmt(t.mumNet);
+        document.getElementById('sum-mum-native').textContent = `${fmt(t.mumNet, 'EUR')} EUR`;
+        document.getElementById('sum-mum-flights').textContent = fmt(t.mumFlights);
+        document.getElementById('sum-mum-stay').textContent = fmt(t.stayMum);
+        document.getElementById('sum-mum-contrib-row').classList.toggle('hidden', state.akiContribMum === 0);
+        document.getElementById('sum-mum-contrib').textContent = `-${fmt(state.akiContribMum)}`;
+
+        document.getElementById('sum-tory-net').textContent = fmt(t.toryNet);
+        document.getElementById('sum-tory-native').textContent = `${fmt(t.toryNet, 'USD')} USD`;
+        document.getElementById('sum-tory-flights').textContent = fmt(t.toryFlights);
+        document.getElementById('sum-tory-stay').textContent = fmt(t.stayTory);
+
+        // Traveler Card Headers
+        document.getElementById('card-aki-total').textContent = fmt(t.akiFlights + state.akiContribMum);
+        document.getElementById('card-aki-native').textContent = `${fmt(t.akiFlights + state.akiContribMum, 'GBP')} GBP`;
+
+        document.getElementById('card-mum-total').textContent = fmt(Math.max(0, t.mumFlights - state.akiContribMum));
+        document.getElementById('card-mum-native').textContent = `${fmt(Math.max(0, t.mumFlights - state.akiContribMum), 'EUR')} EUR`;
+
+        document.getElementById('card-tory-total').textContent = fmt(t.toryFlights);
+        document.getElementById('card-tory-native').textContent = `${fmt(t.toryFlights, 'USD')} USD`;
+
+        // Individual Leg Totals & Synced Values
+        document.getElementById('tot-aki-mia-stt').textContent = fmt(t.akiMiaStt);
+        document.getElementById('tot-aki-stt-lhr').textContent = fmt(t.akiSttLhr);
+        document.getElementById('sync-mum-mia-stt').textContent = fmt(state.miaSttBase);
+        document.getElementById('sync-mum-stt-lhr').textContent = fmt(state.sttLhrBase);
+        document.getElementById('tot-mum-mia-stt').textContent = fmt(t.mumMiaStt);
+        document.getElementById('tot-mum-stt-lhr').textContent = fmt(t.mumSttLhr);
+        document.getElementById('tot-tory-lax-mia').textContent = fmt(t.toryLaxMia);
+        document.getElementById('tot-tory-mia-stt').textContent = fmt(t.toryMiaStt);
+
+        // Deltas
+        renderDelta('delta-mia-stt', deltas.miaSttBase);
+        renderDelta('delta-stt-lhr', deltas.sttLhrBase);
+        renderDelta('delta-tory-lax-mia', deltas.toryLaxMiaBase);
+        renderDelta('delta-tory-mia-stt', deltas.toryMiaSttBase);
+
+        // Accommodation Header & Split UI
+        document.getElementById('stay-header-total').textContent = fmt(t.stayTotal);
+        const headerSubEl = document.getElementById('stay-header-sub');
+        const trimmedSttName = state.sttName.trim();
+        const sttDisplayName = trimmedSttName || (state.stayStt > 0 ? tr('sttUnnamedLocked') : tr('sttFamilyLocked'));
+        if (state.sttLocked) {
+          headerSubEl.textContent = tr('staySubLocked', { name: sttDisplayName });
+        } else {
+          headerSubEl.textContent = trimmedSttName
+            ? tr('staySubAdded', { name: trimmedSttName })
+            : tr('staySub');
+        }
+
+        // Miami Rate Meta, Lock State & Split UI
+        const miamiRateText = tr('miamiRateMeta', {
+          perNight: fmt(state.stayMiami / 3),
+          perPerson: fmt(state.stayMiami / 9)
+        });
+        const miamiSplitText = `${tr('nameAki')}: ${fmt(t.miamiAki)} · ${tr('nameMum')}: ${fmt(t.miamiMum)} · ${tr('nameTory')}: ${fmt(t.miamiTory)}`;
+        const miamiSplitLabelKey = state.staySplitMode === 'equal'
+          ? 'splitEqual'
+          : (state.staySplitMode === 'aki_tory' ? 'splitAkiTory' : 'splitCustom');
+
+        document.getElementById('miami-card-box').classList.toggle('is-locked', state.miamiLocked);
+        const miamiBadge = document.getElementById('miami-status-badge');
+        miamiBadge.textContent = state.miamiLocked ? tr('miamiBadgeLocked') : tr('miamiBadgeEditing');
+        miamiBadge.className = state.miamiLocked ? 'pill pill-same' : 'pill pill-stay';
+        miamiBadge.style.marginTop = '0';
+
+        document.getElementById('miami-locked-view').classList.toggle('hidden', !state.miamiLocked);
+        document.getElementById('miami-edit-view').classList.toggle('hidden', state.miamiLocked);
+        document.getElementById('btn-miami-lock').classList.toggle('hidden', state.miamiLocked);
+        document.getElementById('btn-miami-edit').classList.toggle('hidden', !state.miamiLocked);
+
+        const miamiResetBtn = document.getElementById('btn-miami-reset');
+        const isMiamiModified = Math.round(state.stayMiami) !== DEFAULTS.stayMiami;
+        miamiResetBtn.classList.toggle('hidden', state.miamiLocked);
+        miamiResetBtn.style.opacity = isMiamiModified ? '1' : '0.6';
+        miamiResetBtn.style.borderColor = isMiamiModified ? 'var(--accent-stay-border)' : '';
+        miamiResetBtn.style.color = isMiamiModified ? 'var(--accent-stay-text)' : '';
+        document.getElementById('lbl-miami-reset').textContent = tr('btnMiamiReset', { amt: fmt(DEFAULTS.stayMiami) });
+
+        document.getElementById('miami-locked-total').textContent = fmt(state.stayMiami);
+        document.getElementById('miami-locked-rate-meta').textContent = miamiRateText;
+        document.getElementById('miami-locked-split-mode').textContent = tr(miamiSplitLabelKey);
+        document.getElementById('miami-locked-split-readout').textContent = miamiSplitText;
+
+        document.getElementById('miami-rate-meta').textContent = miamiRateText;
+        document.getElementById('miami-split-readout').textContent = miamiSplitText;
+        document.querySelectorAll('[data-split]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.split === state.staySplitMode);
+        });
+        document.getElementById('custom-split-box').classList.toggle('hidden', state.staySplitMode !== 'custom');
+        const mAkiEl = document.getElementById('in-split-aki');
+        const mMumEl = document.getElementById('in-split-mum');
+        const mToryEl = document.getElementById('in-split-tory');
+        if (document.activeElement !== mAkiEl) mAkiEl.value = state.splitAkiPct;
+        if (document.activeElement !== mMumEl) mMumEl.value = state.splitMumPct;
+        if (document.activeElement !== mToryEl) mToryEl.value = state.splitToryPct;
+
+        // Sync St. Thomas text & date inputs (for Clear & Share Link loads)
+        const sttUrlEl = document.getElementById('in-stt-url');
+        const sttNameEl = document.getElementById('in-stt-name');
+        const sttDateEl = document.getElementById('in-stt-cancel-date');
+        if (document.activeElement !== sttUrlEl) sttUrlEl.value = state.sttUrl;
+        if (document.activeElement !== sttNameEl) sttNameEl.value = state.sttName;
+        if (document.activeElement !== sttDateEl) sttDateEl.value = state.sttCancelDate;
+
+        const hasSttData = Boolean(trimmedSttName || state.sttUrl.trim() || state.stayStt > 0);
+        const sttCardBox = document.getElementById('stt-card-box');
+        sttCardBox.classList.toggle('is-locked', state.sttLocked);
+
+        const sttBadge = document.getElementById('stt-status-badge');
+        if (state.sttLocked) {
+          sttBadge.textContent = tr('sttBadgeLocked');
+          sttBadge.className = 'pill pill-same';
+          sttBadge.style.marginTop = '0';
+        } else {
+          sttBadge.textContent = hasSttData ? tr('sttBadgeAdded') : tr('sttBadgePending');
+          sttBadge.className = hasSttData ? 'pill pill-stay' : 'pill pill-muted';
+        }
+
+        const sttPreviewName = document.getElementById('stt-preview-name');
+        const sttPreviewSub = document.getElementById('stt-preview-sub');
+        if (trimmedSttName || state.sttLocked) {
+          sttPreviewName.classList.remove('hidden');
+          sttPreviewName.innerHTML = '';
+          const strong = document.createElement('strong');
+          strong.textContent = sttDisplayName;
+          sttPreviewName.appendChild(strong);
+          sttPreviewSub.classList.add('hidden');
+        } else {
+          sttPreviewName.classList.add('hidden');
+          sttPreviewSub.classList.remove('hidden');
+        }
+
+        // Toggle Locked vs Editable View
+        document.getElementById('stt-edit-view').classList.toggle('hidden', state.sttLocked);
+        document.getElementById('stt-locked-view').classList.toggle('hidden', !state.sttLocked);
+        document.getElementById('btn-stt-lock').classList.toggle('hidden', state.sttLocked);
+        document.getElementById('btn-stt-edit').classList.toggle('hidden', !state.sttLocked);
+
+        // St. Thomas Free Cancellation Pill & Toggle
+        document.querySelectorAll('[data-stt-cancel]').forEach((btn) => {
+          const isYes = btn.dataset.sttCancel === 'yes';
+          btn.classList.toggle('active', isYes === state.sttFreeCancel);
+        });
+        document.getElementById('stt-cancel-date-wrap').classList.toggle('hidden', !state.sttFreeCancel);
+
+        const cancelPill = document.getElementById('stt-cancel-pill');
+        if (state.sttFreeCancel) {
+          cancelPill.className = 'pill pill-same';
+          const formattedDate = formatIsoDate(state.sttCancelDate);
+          cancelPill.textContent = formattedDate
+            ? tr('sttCancelPillDate', { date: formattedDate })
+            : tr('sttCancelPillYes');
+        } else if (hasSttData || (state.sttLocked && state.stayStt > 0)) {
+          cancelPill.className = 'pill pill-warn';
+          cancelPill.textContent = tr('sttCancelPillNo');
+        } else {
+          cancelPill.className = 'pill hidden';
+        }
+
+        // St. Thomas Per-Night / Per-Person Readout
+        const guestCount = state.sttGuests === 'mum' ? 1 : (state.sttGuests === 'mum_aki' ? 2 : 3);
+        const sttRateMeta = document.getElementById('stt-rate-meta');
+        const sttRateText = state.stayStt > 0
+          ? tr('miamiRateMeta', {
+              perNight: fmt(state.stayStt / 8),
+              perPerson: fmt(state.stayStt / (8 * guestCount))
+            })
+          : tr('sttSubFamily', { zero: fmt(0) });
+        sttRateMeta.textContent = sttRateText;
+
+        // St. Thomas Guest Selector
+        document.querySelectorAll('[data-stt-guests]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.sttGuests === state.sttGuests);
+        });
+
+        // St. Thomas Dynamic Split Pills
+        const relevantSplits = getRelevantSttSplits(state.sttGuests);
+        if (!relevantSplits.some((s) => s.key === state.sttSplitMode)) {
+          state.sttSplitMode = getDefaultSplitForGuests(state.sttGuests);
+        }
+        const sttPillsWrap = document.getElementById('stt-split-pills');
+        sttPillsWrap.innerHTML = '';
+        relevantSplits.forEach((opt) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'split-btn' + (state.sttSplitMode === opt.key ? ' active' : '');
+          b.dataset.sttSplit = opt.key;
+          b.textContent = tr(opt.labelKey);
+          b.addEventListener('click', () => {
+            state.sttSplitMode = opt.key;
+            render();
+          });
+          sttPillsWrap.appendChild(b);
+        });
+
+        const sttSplitSummaryText = `${tr('nameAki')}: ${fmt(t.sttAki)} · ${tr('nameMum')}: ${fmt(t.sttMum)} · ${tr('nameTory')}: ${fmt(t.sttTory)}`;
+        document.getElementById('stt-split-readout').textContent = sttSplitSummaryText;
+        document.getElementById('stt-custom-split-box').classList.toggle('hidden', state.sttSplitMode !== 'custom');
+        const sAkiEl = document.getElementById('in-stt-split-aki');
+        const sMumEl = document.getElementById('in-stt-split-mum');
+        const sToryEl = document.getElementById('in-stt-split-tory');
+        if (document.activeElement !== sAkiEl) sAkiEl.value = state.sttSplitAkiPct;
+        if (document.activeElement !== sMumEl) sMumEl.value = state.sttSplitMumPct;
+        if (document.activeElement !== sToryEl) sToryEl.value = state.sttSplitToryPct;
+
+        // Populate Locked Read-Only Summary View
+        const activeSplitObj = relevantSplits.find((s) => s.key === state.sttSplitMode);
+        const guestLabelKey = state.sttGuests === 'mum' ? 'guestMum' : (state.sttGuests === 'mum_aki' ? 'guestMumAki' : 'guestAll3');
+        document.getElementById('stt-locked-total').textContent = fmt(state.stayStt);
+        document.getElementById('stt-locked-rate-meta').textContent = sttRateText;
+        document.getElementById('stt-locked-guests').textContent = tr(guestLabelKey);
+        document.getElementById('stt-locked-split-mode').textContent = activeSplitObj ? tr(activeSplitObj.labelKey) : '';
+        document.getElementById('stt-locked-split-readout').textContent = sttSplitSummaryText;
+
+        // St. Thomas External Link & Clear Button
+        const parsedLink = parseAccommodationUrl(state.sttUrl);
+        const extLink = document.getElementById('stt-external-link');
+        if (parsedLink) {
+          extLink.href = parsedLink.safeUrl;
+          extLink.textContent = parsedLink.site
+            ? tr('viewOnSite', { site: parsedLink.site })
+            : tr('viewListing');
+          extLink.classList.remove('hidden');
+        } else {
+          extLink.classList.add('hidden');
+        }
+        document.getElementById('btn-stt-clear').classList.toggle('hidden', state.sttLocked || !hasSttData);
+
+        // Donut
+        renderDonut(t);
+      }
+
+      /* ======================================================================
+         WHATSAPP SUMMARY (EN / FI)
+         ====================================================================== */
+      function buildWhatsAppSummary() {
+        const t = compute();
+        const tri = (g) => `${fmt(g, 'GBP')} / ${fmt(g, 'EUR')} / ${fmt(g, 'USD')}`;
+        const d7 = state.lang === 'fi' ? '7.5.' : '7 May';
+        const d10 = state.lang === 'fi' ? '10.5.' : '10 May';
+        const d18 = state.lang === 'fi' ? '18.5.' : '18 May';
+        const retWord = state.lang === 'fi' ? 'menopaluu' : 'Return';
+        const lines = [
+          tr('waTitle'),
+          tr('waDates'),
+          '',
+          `${tr('waAki')} ${fmt(t.akiNet, 'GBP')} (${fmt(t.akiNet, 'EUR')} / ${fmt(t.akiNet, 'USD')})`,
+          `• ${d7} LHR→MIA (BA207 09:45–14:20 Avios): ${fmt(state.akiLhrMia, 'GBP')}`,
+          `• ${d10} MIA→STT (AA2969 12:45–15:30): ${fmt(t.akiMiaStt, 'GBP')}${state.bagAkiMiaStt ? tr('waBag') : ''}`,
+          `• ${d18} STT→LHR (AA2969→BA208 16:34–12:35+1): ${fmt(t.akiSttLhr, 'GBP')}${state.bagAkiSttLhr ? tr('waBag') : ''}`,
+          '',
+          `${tr('waMum')} ${fmt(t.mumNet, 'GBP')} (${fmt(t.mumNet, 'EUR')})`,
+          `• ${d7} LHR→MIA (BA207 09:45–14:20): ${fmt(state.mumLhrMia, 'GBP')}`,
+          `• ${d10} MIA→STT (AA2969 12:45–15:30): ${fmt(t.mumMiaStt, 'GBP')}${state.bagMumMiaStt ? tr('waBag') : ''}`,
+          `• ${d18} STT→LHR (AA2969→BA208 16:34–12:35+1): ${fmt(t.mumSttLhr, 'GBP')}${state.bagMumSttLhr ? tr('waBag') : ''}`,
+          '',
+          `${tr('waTory')} ${fmt(t.toryNet, 'GBP')} (${fmt(t.toryNet, 'USD')})`,
+          `• LAX↔MIA ${retWord} (${d7} AA3013 13:51–22:00 / ${d18} AA2290 18:20–21:15): ${fmt(t.toryLaxMia, 'GBP')}${state.bagToryLaxMia ? tr('waBag') : ''}`,
+          `• MIA↔STT ${retWord} (${d10} AA2969 12:45–15:30 / ${d18} AA592 12:36–15:46): ${fmt(t.toryMiaStt, 'GBP')}${state.bagToryMiaStt ? tr('waBag') : ''}`,
+          tr('waConn'),
+          ''
+        ];
+        if (t.stayTotal > 0 || state.sttName.trim()) {
+          lines.push(`${tr('waStay')} ${tri(t.stayTotal)}`);
+          if (state.stayMiami > 0) {
+            lines.push(`${tr('waMiamiStay')} ${tri(state.stayMiami)}`);
+          }
+          if (state.stayStt > 0 || state.sttName.trim()) {
+            const guestText = state.sttGuests === 'mum'
+              ? tr('guestMumShort')
+              : (state.sttGuests === 'mum_aki' ? tr('guestMumAkiShort') : tr('guestAll3Short'));
+            const cancelText = state.sttFreeCancel
+              ? (formatIsoDate(state.sttCancelDate)
+                  ? tr('sttCancelPillDate', { date: formatIsoDate(state.sttCancelDate) }).replace(/^✓\s*/, '')
+                  : tr('sttFreeCancelLbl').replace('?', ''))
+              : tr('sttCancelPillNo');
+            if (state.sttName.trim()) {
+              lines.push(`${tr('waSttStayNamed', { name: state.sttName.trim(), guests: guestText, cancel: cancelText })} ${tri(state.stayStt)}`);
+            } else {
+              lines.push(`${tr('waSttStay')} ${tri(state.stayStt)} (${guestText} · ${cancelText})`);
+            }
+            const parsedLink = parseAccommodationUrl(state.sttUrl);
+            if (parsedLink) {
+              lines.push(`  🔗 ${parsedLink.safeUrl}`);
+            }
+          }
+          lines.push('');
+        }
+        if (state.akiContribMum > 0) {
+          lines.push(tr('waContrib', { amt: fmt(state.akiContribMum, 'GBP') }));
+          lines.push('');
+        }
+        lines.push(`${tr('waTotal')} ${tri(t.grandTotal)}`);
+        return lines.join('\n');
+      }
+
+      /* ======================================================================
+         EVENT LISTENERS
+         ====================================================================== */
+      function bindEvents() {
+        // Theme Toggle (Main Header & Lock Screen)
+        document.getElementById('btn-theme').addEventListener('click', toggleTheme);
+        document.getElementById('btn-auth-theme').addEventListener('click', toggleTheme);
+
+        // Passcode Gate Controls
+        document.getElementById('btn-auth-vis').addEventListener('click', () => {
+          const inp = document.getElementById('auth-input');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+          updateAuthVisButton();
+          inp.focus();
+        });
+
+        document.getElementById('auth-input').addEventListener('input', () => {
+          document.getElementById('auth-error').classList.add('hidden');
+        });
+
+        document.getElementById('auth-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('auth-input');
+          const errEl = document.getElementById('auth-error');
+          const card = document.getElementById('auth-card');
+          if (verifyPasscode(inp.value)) {
+            const remember = document.getElementById('auth-remember').checked;
+            try {
+              if (remember) {
+                localStorage.setItem(AUTH_STORAGE_KEY, 'ok');
+              } else {
+                sessionStorage.setItem(AUTH_STORAGE_KEY, 'ok');
+              }
+            } catch (err) {}
+            inp.value = '';
+            inp.type = 'password';
+            updateAuthVisButton();
+            errEl.classList.add('hidden');
+            setUnlockedUi(true);
+            showToast(tr('toastUnlocked'));
+          } else {
+            errEl.textContent = tr('authErr');
+            errEl.classList.remove('hidden');
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+            inp.focus();
+            inp.select();
+          }
+        });
+
+        document.getElementById('btn-lock-app').addEventListener('click', () => {
+          try {
+            localStorage.removeItem(AUTH_STORAGE_KEY);
+            sessionStorage.removeItem(AUTH_STORAGE_KEY);
+          } catch (e) {}
+          const inp = document.getElementById('auth-input');
+          inp.value = '';
+          inp.type = 'password';
+          updateAuthVisButton();
+          document.getElementById('auth-error').classList.add('hidden');
+          setUnlockedUi(false);
+          showToast(tr('toastLocked'));
+          setTimeout(() => inp.focus(), 60);
+        });
+
+        // Language Switcher (EN / FI)
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.lang = btn.dataset.lang;
+            try { localStorage.setItem('trip_tracker_lang', state.lang); } catch (e) {}
+            applyLanguage();
+            render();
+          });
+        });
+
+        // Currency Switcher
+        document.querySelectorAll('.cur-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.currency = btn.dataset.cur;
+            render();
+          });
+        });
+
+        // Editable FX Inputs
+        document.getElementById('fx-eur').addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          if (!isNaN(v) && v >= 0.5 && v <= 3.0) { state.fxEur = v; updateSyncLabels(); render(); }
+        });
+        document.getElementById('fx-usd').addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          if (!isNaN(v) && v >= 0.5 && v <= 3.0) { state.fxUsd = v; updateSyncLabels(); render(); }
+        });
+
+        // Numeric Fare & Bag Inputs
+        document.querySelectorAll('input[type="number"][data-field]').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const field = e.target.dataset.field;
+            if ((field === 'stayStt' || field === 'stayMiami') && e.target.value.trim() === '') {
+              state[field] = 0;
+              render();
+              return;
+            }
+            const v = parseFloat(e.target.value);
+            if (!isNaN(v) && v >= 0) {
+              state[field] = toGbp(v);
+              if (field === 'akiLhrMia') {
+                state.akiLhrMode = 'manual';
+              } else if (field === 'mumLhrMia') {
+                state.mumLhrMode = 'manual';
+              }
+              render();
+            }
+          });
+          input.addEventListener('blur', () => render());
+        });
+
+        // Aki LHR Presets & Add Manually
+        document.querySelectorAll('[data-aki-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.akiLhrMia = Number(btn.dataset.akiPreset);
+            state.akiLhrMode = 'avios';
+            render();
+          });
+        });
+        document.querySelectorAll('[data-aki-manual]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.akiLhrMode = 'manual';
+            render();
+            const inp = document.getElementById('in-aki-lhr-mia');
+            inp.focus();
+            inp.select();
+          });
+        });
+
+        // Mum LHR Presets & Add Manually
+        document.querySelectorAll('[data-mum-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.dataset.mumPreset);
+            state.mumLhrMia = val;
+            state.mumLhrMode = val === 95 ? 'avios' : 'cash';
+            render();
+          });
+        });
+        document.querySelectorAll('[data-mum-manual]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mumLhrMode = 'manual';
+            render();
+            const inp = document.getElementById('in-mum-lhr-mia');
+            inp.focus();
+            inp.select();
+          });
+        });
+
+        // Bag Toggles
+        const bindCheck = (id, key) => {
+          document.getElementById(id).addEventListener('change', (e) => {
+            state[key] = e.target.checked;
+            render();
+          });
+        };
+        bindCheck('bag-aki-mia-stt', 'bagAkiMiaStt');
+        bindCheck('bag-aki-stt-lhr', 'bagAkiSttLhr');
+        bindCheck('bag-mum-mia-stt', 'bagMumMiaStt');
+        bindCheck('bag-mum-stt-lhr', 'bagMumSttLhr');
+        bindCheck('bag-tory-lax-mia', 'bagToryLaxMia');
+        bindCheck('bag-tory-mia-stt', 'bagToryMiaStt');
+
+        // Aki Contribution Slider
+        document.getElementById('slider-contrib').addEventListener('input', (e) => {
+          state.akiContribMum = Number(e.target.value);
+          render();
+        });
+
+        // Collapsible Accommodation
+        document.getElementById('btn-toggle-stay').addEventListener('click', (e) => {
+          const body = document.getElementById('stay-body');
+          const chev = document.getElementById('stay-chevron');
+          const expanded = body.classList.toggle('hidden') === false;
+          chev.classList.toggle('rotated', !expanded);
+          e.currentTarget.setAttribute('aria-expanded', String(expanded));
+        });
+
+        // Accommodation Split Mode (Miami)
+        document.querySelectorAll('[data-split]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.staySplitMode = btn.dataset.split;
+            render();
+          });
+        });
+
+        // Miami Lock / Edit / Revert Buttons
+        document.getElementById('btn-miami-lock').addEventListener('click', () => {
+          state.miamiLocked = true;
+          render();
+          showToast(tr('toastMiamiLocked'));
+        });
+        document.getElementById('btn-miami-reset').addEventListener('click', () => {
+          state.stayMiami = DEFAULTS.stayMiami;
+          render();
+          showToast(tr('toastMiamiReset', { amt: fmt(DEFAULTS.stayMiami) }));
+        });
+        document.getElementById('btn-miami-edit').addEventListener('click', () => {
+          state.miamiLocked = false;
+          render();
+          showToast(tr('toastMiamiUnlocked'));
+        });
+
+        // Custom Split Percentages (Miami & St. Thomas)
+        const bindPct = (id, key) => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            if (!isNaN(v) && v >= 0 && v <= 100) {
+              state[key] = v;
+              render();
+            }
+          });
+        };
+        bindPct('in-split-aki', 'splitAkiPct');
+        bindPct('in-split-mum', 'splitMumPct');
+        bindPct('in-split-tory', 'splitToryPct');
+        bindPct('in-stt-split-aki', 'sttSplitAkiPct');
+        bindPct('in-stt-split-mum', 'sttSplitMumPct');
+        bindPct('in-stt-split-tory', 'sttSplitToryPct');
+
+        // St. Thomas Link Auto-Fill Helper
+        const runSttUrlParse = (overwriteName) => {
+          const hintEl = document.getElementById('stt-url-hint');
+          const raw = document.getElementById('in-stt-url').value.trim();
+          state.sttUrl = raw;
+          if (!raw) {
+            hintEl.classList.add('hidden');
+            render();
+            return;
+          }
+          const parsed = parseAccommodationUrl(raw);
+          if (!parsed) {
+            hintEl.textContent = tr('sttHintInvalid');
+            hintEl.classList.remove('hidden');
+            render();
+            return;
+          }
+          state.sttUrl = parsed.safeUrl;
+          if (parsed.extractedName && (overwriteName || !state.sttName.trim())) {
+            state.sttName = parsed.extractedName;
+            hintEl.textContent = tr('sttHintExtracted', { site: parsed.site });
+          } else {
+            hintEl.textContent = tr('sttHintSiteOnly', { site: parsed.site });
+          }
+          hintEl.classList.remove('hidden');
+          render();
+        };
+
+        document.getElementById('in-stt-url').addEventListener('change', () => runSttUrlParse(false));
+        document.getElementById('in-stt-url').addEventListener('paste', () => {
+          setTimeout(() => runSttUrlParse(false), 30);
+        });
+        document.getElementById('btn-stt-parse').addEventListener('click', () => runSttUrlParse(true));
+
+        // St. Thomas Name
+        document.getElementById('in-stt-name').addEventListener('input', (e) => {
+          state.sttName = e.target.value;
+          render();
+        });
+
+        // St. Thomas Free Cancellation Toggle & Date
+        document.querySelectorAll('[data-stt-cancel]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.sttFreeCancel = btn.dataset.sttCancel === 'yes';
+            if (!state.sttFreeCancel) state.sttCancelDate = '';
+            render();
+          });
+        });
+        document.getElementById('in-stt-cancel-date').addEventListener('input', (e) => {
+          state.sttCancelDate = e.target.value;
+          render();
+        });
+
+        // St. Thomas Guest Selector
+        document.querySelectorAll('[data-stt-guests]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.sttGuests = btn.dataset.sttGuests;
+            state.sttSplitMode = getDefaultSplitForGuests(state.sttGuests);
+            render();
+          });
+        });
+
+        // St. Thomas Lock / Unlock, Share & Clear Buttons
+        document.getElementById('btn-stt-lock').addEventListener('click', () => {
+          state.sttLocked = true;
+          render();
+          showToast(tr('toastSttLocked'));
+        });
+        document.getElementById('btn-stt-edit').addEventListener('click', () => {
+          state.sttLocked = false;
+          render();
+          showToast(tr('toastSttUnlocked'));
+        });
+        document.getElementById('btn-stt-share').addEventListener('click', () => {
+          copyText(buildShareUrl(), tr('toastLinkCopied'));
+        });
+        document.getElementById('btn-stt-clear').addEventListener('click', () => {
+          state.stayStt = 0;
+          state.sttName = '';
+          state.sttUrl = '';
+          state.sttFreeCancel = false;
+          state.sttCancelDate = '';
+          state.sttLocked = false;
+          document.getElementById('stt-url-hint').classList.add('hidden');
+          render();
+          showToast(tr('toastSttCleared'));
+        });
+
+        // Sync Button
+        document.getElementById('btn-sync').addEventListener('click', async () => {
+          const icon = document.getElementById('sync-icon');
+          icon.classList.add('spinning');
+          const [fxOk, pricesOk] = await Promise.all([fetchLiveFx(), fetchPricesJson()]);
+          setTimeout(() => icon.classList.remove('spinning'), 350);
+          if (pricesOk) {
+            showToast(tr('toastUpdatedBoth'));
+          } else if (fxOk) {
+            showToast(tr('toastUpdatedFx'));
+          } else {
+            showToast(tr('toastFallback'));
+          }
+        });
+
+        // Copy WhatsApp & Shareable Link
+        document.getElementById('btn-whatsapp').addEventListener('click', () => {
+          copyText(buildWhatsAppSummary(), tr('toastWaCopied'));
+        });
+        document.getElementById('btn-share-link').addEventListener('click', () => {
+          copyText(buildShareUrl(), tr('toastLinkCopied'));
+        });
+      }
+
+      /* ======================================================================
+         BOOT
+         ====================================================================== */
+      initTheme();
+      initLang();
+      loadFromHash();
+      applyLanguage();
+      bindEvents();
+      render();
+      initAuth();
+      updateUtcCountdown();
+      setInterval(updateUtcCountdown, 1000);
+      fetchLiveFx();
+      fetchPricesJson();
+    })();
+  </script>
+</body>
+</html>
