@@ -14,7 +14,6 @@ runs-on: ubuntu-latest
 steps:
 - name: Checkout repository
 uses: actions/checkout@v4
-
 - name: Fetch latest Google Flights prices via SerpApi
     env:
       SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
