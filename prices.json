@@ -1,0 +1,31 @@
+{
+  "updated_at": "10 Dec 2026 · 04:13 UTC",
+  "flights": {
+    "mia_stt": {
+      "price_gbp": 144,
+      "previous_price_gbp": 144,
+      "match": "exact_flight_match",
+      "status": "live"
+    },
+    "stt_lhr": {
+      "price_gbp": 315,
+      "previous_price_gbp": 266,
+      "match": "exact_flight_match",
+      "status": "live"
+    },
+    "tory_lax_mia": {
+      "price_gbp": 237,
+      "previous_price_gbp": 237,
+      "match": "kept_previous",
+      "status": "error",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    "tory_mia_stt": {
+      "price_gbp": 351,
+      "previous_price_gbp": 351,
+      "match": "kept_previous",
+      "status": "error",
+      "error": "HTTP Error 400: Bad Request"
+    }
+  }
+}
