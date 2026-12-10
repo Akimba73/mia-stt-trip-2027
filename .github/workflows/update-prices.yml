@@ -1,434 +1,434 @@
 name: Update Flight Prices (00:00 UTC)
 
 on:
-schedule:
-- cron: '0 0 * * *'
-workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 concurrency:
-group: daily-flight-prices
-cancel-in-progress: false
+  group: daily-flight-prices
+  cancel-in-progress: false
 
 jobs:
-update-prices:
-runs-on: ubuntu-latest
-timeout-minutes: 10
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
 
-steps:
-  # 1. Always checkout the latest tip of main
-  - name: Checkout repository
-    uses: actions/checkout@v4
-    with:
-      ref: main
+    steps:
+      # 1. Always checkout the latest tip of main
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
 
-  # 2. Fetch and validate all four flight prices
-  - name: Fetch latest Google Flights prices via SerpApi
-    env:
-      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-    run: |
-      python3 - <<'PY'
-      import datetime
-      import json
-      import os
-      import re
-      import urllib.error
-      import urllib.parse
-      import urllib.request
+      # 2. Fetch and validate all four flight prices
+      - name: Fetch latest Google Flights prices via SerpApi
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
 
-      API_KEY = os.environ.get("SERPAPI_KEY", "").strip()
-      PRICES_FILE = "prices.json"
+          API_KEY = os.environ.get("SERPAPI_KEY", "").strip()
+          PRICES_FILE = "prices.json"
 
-      if not API_KEY:
-          raise SystemExit("ERROR: SERPAPI_KEY secret is missing.")
+          if not API_KEY:
+              raise SystemExit("ERROR: SERPAPI_KEY secret is missing.")
 
-      # Baseline fallback prices (GBP) matching index.html
-      FALLBACKS = {
-          "mia_stt": 144,
-          "stt_lhr": 266,
-          "tory_lax_mia": 237,
-          "tory_mia_stt": 351,
-      }
-
-      # Exact itineraries tracked daily at 00:00 UTC
-      QUERIES = {
-          "mia_stt": {
-              "type": "2",
-              "departure_id": "MIA",
-              "arrival_id": "STT",
-              "outbound_date": "2027-05-10",
-              "outbound": [
-                  ("AA2969", "MIA", "STT", "2027-05-10"),
-              ],
-          },
-          "stt_lhr": {
-              "type": "2",
-              "departure_id": "STT",
-              "arrival_id": "LHR",
-              "outbound_date": "2027-05-18",
-              "outbound": [
-                  ("AA2969", "STT", "MIA", "2027-05-18"),
-                  ("BA208", "MIA", "LHR", "2027-05-18"),
-              ],
-          },
-          "tory_lax_mia": {
-              "type": "1",
-              "departure_id": "LAX",
-              "arrival_id": "MIA",
-              "outbound_date": "2027-05-07",
-              "return_date": "2027-05-18",
-              "outbound": [
-                  ("AA3013", "LAX", "MIA", "2027-05-07"),
-              ],
-              "return": [
-                  ("AA2290", "MIA", "LAX", "2027-05-18"),
-              ],
-          },
-          "tory_mia_stt": {
-              "type": "1",
-              "departure_id": "MIA",
-              "arrival_id": "STT",
-              "outbound_date": "2027-05-10",
-              "return_date": "2027-05-18",
-              "outbound": [
-                  ("AA2969", "MIA", "STT", "2027-05-10"),
-              ],
-              "return": [
-                  ("AA592", "STT", "MIA", "2027-05-18"),
-              ],
-          },
-      }
-
-      def normalise(value):
-          return re.sub(r"[^A-Z0-9]", "", str(value or "").upper())
-
-      def api_request(extra_params):
-          params = {
-              "engine": "google_flights",
-              "currency": "GBP",
-              "gl": "uk",
-              "hl": "en",
-              "adults": "1",
-              "travel_class": "1",
-              "no_cache": "true",
-              "api_key": API_KEY,
+          # Baseline fallback prices (GBP) matching index.html
+          FALLBACKS = {
+              "mia_stt": 144,
+              "stt_lhr": 266,
+              "tory_lax_mia": 237,
+              "tory_mia_stt": 351,
           }
-          params.update(extra_params)
 
-          url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(params)
-          request = urllib.request.Request(
-              url,
-              headers={"User-Agent": "TripTrackerBot/4.0"},
-          )
+          # Exact itineraries tracked daily at 00:00 UTC
+          QUERIES = {
+              "mia_stt": {
+                  "type": "2",
+                  "departure_id": "MIA",
+                  "arrival_id": "STT",
+                  "outbound_date": "2027-05-10",
+                  "outbound": [
+                      ("AA2969", "MIA", "STT", "2027-05-10"),
+                  ],
+              },
+              "stt_lhr": {
+                  "type": "2",
+                  "departure_id": "STT",
+                  "arrival_id": "LHR",
+                  "outbound_date": "2027-05-18",
+                  "outbound": [
+                      ("AA2969", "STT", "MIA", "2027-05-18"),
+                      ("BA208", "MIA", "LHR", "2027-05-18"),
+                  ],
+              },
+              "tory_lax_mia": {
+                  "type": "1",
+                  "departure_id": "LAX",
+                  "arrival_id": "MIA",
+                  "outbound_date": "2027-05-07",
+                  "return_date": "2027-05-18",
+                  "outbound": [
+                      ("AA3013", "LAX", "MIA", "2027-05-07"),
+                  ],
+                  "return": [
+                      ("AA2290", "MIA", "LAX", "2027-05-18"),
+                  ],
+              },
+              "tory_mia_stt": {
+                  "type": "1",
+                  "departure_id": "MIA",
+                  "arrival_id": "STT",
+                  "outbound_date": "2027-05-10",
+                  "return_date": "2027-05-18",
+                  "outbound": [
+                      ("AA2969", "MIA", "STT", "2027-05-10"),
+                  ],
+                  "return": [
+                      ("AA592", "STT", "MIA", "2027-05-18"),
+                  ],
+              },
+          }
 
-          try:
-              with urllib.request.urlopen(request, timeout=90) as response:
-                  data = json.loads(response.read().decode("utf-8"))
-          except urllib.error.HTTPError as err:
-              body = err.read().decode("utf-8", errors="replace")
-              detail = body[:300]
-              try:
-                  parsed_err = json.loads(body)
-                  if parsed_err.get("error"):
-                      detail = parsed_err["error"]
-              except Exception:
-                  pass
-              raise RuntimeError(f"HTTP {err.code}: {detail}") from err
+          def normalise(value):
+              return re.sub(r"[^A-Z0-9]", "", str(value or "").upper())
 
-          if data.get("error"):
-              raise RuntimeError(data["error"])
+          def api_request(extra_params):
+              params = {
+                  "engine": "google_flights",
+                  "currency": "GBP",
+                  "gl": "uk",
+                  "hl": "en",
+                  "adults": "1",
+                  "travel_class": "1",
+                  "no_cache": "true",
+                  "api_key": API_KEY,
+              }
+              params.update(extra_params)
 
-          status = (data.get("search_metadata") or {}).get("status")
-          if status and status.lower() != "success":
-              raise RuntimeError(f"SerpApi status: {status}")
-
-          return data
-
-      def get_options(data):
-          return (data.get("best_flights") or []) + (data.get("other_flights") or [])
-
-      def matches_segments(option, expected):
-          actual = option.get("flights") or []
-          if len(actual) != len(expected):
-              return False
-
-          for actual_leg, target in zip(actual, expected):
-              flight_number, dep_id, arr_id, date = target
-              departure = actual_leg.get("departure_airport") or {}
-              arrival = actual_leg.get("arrival_airport") or {}
-
-              actual_number = normalise(actual_leg.get("flight_number"))
-              actual_departure = str(departure.get("id") or "").upper()
-              actual_arrival = str(arrival.get("id") or "").upper()
-              actual_date = str(departure.get("time") or "")[:10]
-
-              if actual_number != normalise(flight_number):
-                  return False
-              if actual_departure != dep_id:
-                  return False
-              if actual_arrival != arr_id:
-                  return False
-              if actual_date != date:
-                  return False
-
-          return True
-
-      def describe_option(option):
-          legs = []
-          for leg in option.get("flights") or []:
-              departure = leg.get("departure_airport") or {}
-              arrival = leg.get("arrival_airport") or {}
-              legs.append(
-                  f"{leg.get('flight_number', '?')} "
-                  f"{departure.get('id', '?')}>{arrival.get('id', '?')} "
-                  f"{str(departure.get('time', ''))[:16]}"
+              url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(params)
+              request = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "TripTrackerBot/4.0"},
               )
-          price = option.get("price", "no price")
-          return f"£{price}: " + " / ".join(legs)
 
-      def show_candidates(label, options):
-          print(f"[DEBUG] {label}: {len(options)} options")
-          for option in options[:12]:
-              print("[DEBUG] " + describe_option(option))
-
-      def extract_booking_price(data):
-          """Extract lowest valid GBP price from Google Flights booking_options."""
-          booking_options = data.get("booking_options") or []
-          candidates = []
-
-          for opt in booking_options:
-              if not isinstance(opt, dict):
-                  continue
-
-              together = opt.get("together")
-              if isinstance(together, dict) and isinstance(together.get("price"), (int, float)):
-                  price = int(round(together["price"]))
-                  seller = together.get("book_with") or "Unknown"
-                  title = together.get("option_title") or ""
-                  is_airline = bool(together.get("airline"))
-                  candidates.append((price, seller, is_airline, title))
-                  continue
-
-              departing = opt.get("departing")
-              returning = opt.get("returning")
-              if (
-                  isinstance(departing, dict)
-                  and isinstance(returning, dict)
-                  and isinstance(departing.get("price"), (int, float))
-                  and isinstance(returning.get("price"), (int, float))
-              ):
-                  price = int(round(departing["price"] + returning["price"]))
-                  seller = f"{departing.get('book_with', '?')} + {returning.get('book_with', '?')}"
-                  candidates.append((price, seller, False, "separate_tickets"))
-
-          if not candidates:
-              return None
-
-          candidates.sort(key=lambda item: item[0])
-          for price, seller, is_airline, title in candidates[:6]:
-              kind = "airline" if is_airline else "partner"
-              suffix = f" [{title}]" if title else ""
-              print(f"[BOOKING] £{price} · {seller} ({kind}){suffix}")
-
-          return candidates[0][0]
-
-      def fetch_direct_selected_flights(cfg):
-          """
-          Single-call lookup via SerpApi's selected_flights_json.
-          Prices both one-way and round-trip exact itineraries in 1 API call.
-          """
-          payload = {
-              "outbound": [
-                  {
-                      "flight_number": fn,
-                      "departure_id": dep,
-                      "arrival_id": arr,
-                      "date": date,
-                  }
-                  for fn, dep, arr, date in cfg["outbound"]
-              ]
-          }
-          if cfg["type"] == "1":
-              payload["return"] = [
-                  {
-                      "flight_number": fn,
-                      "departure_id": dep,
-                      "arrival_id": arr,
-                      "date": date,
-                  }
-                  for fn, dep, arr, date in cfg["return"]
-              ]
-
-          data = api_request({
-              "type": cfg["type"],
-              "selected_flights_json": json.dumps(payload, separators=(",", ":")),
-          })
-
-          price = extract_booking_price(data)
-          if price is None:
-              raise RuntimeError("No priced booking_options returned for selected_flights_json")
-
-          return price
-
-      def fetch_via_search_fallback(cfg):
-          """
-          Fallback standard Google Flights search.
-          For round-trips, passes full route/date params alongside departure_token
-          (required by SerpApi) and reads the matched return option's actual total price.
-          """
-          base_params = {
-              "type": cfg["type"],
-              "departure_id": cfg["departure_id"],
-              "arrival_id": cfg["arrival_id"],
-              "outbound_date": cfg["outbound_date"],
-              "deep_search": "true",
-          }
-          if "return_date" in cfg:
-              base_params["return_date"] = cfg["return_date"]
-
-          data = api_request(base_params)
-          outbound_options = get_options(data)
-
-          matching_outbounds = [
-              opt for opt in outbound_options
-              if matches_segments(opt, cfg["outbound"])
-          ]
-
-          if not matching_outbounds:
-              show_candidates("Available outbound flights", outbound_options)
-              raise RuntimeError("Exact outbound itinerary not found in fallback search.")
-
-          if cfg["type"] == "2":
-              priced = [
-                  opt for opt in matching_outbounds
-                  if isinstance(opt.get("price"), (int, float))
-              ]
-              if not priced:
-                  show_candidates("Matched outbound without price", matching_outbounds)
-                  raise RuntimeError("Matched one-way flight had no price.")
-              for opt in priced:
-                  print("[MATCH] " + describe_option(opt))
-              best = min(priced, key=lambda o: o["price"])
-              return int(round(best["price"]))
-
-          # Round-trip: fetch return legs using departure_token + full route/date params
-          matched_return_prices = []
-          for outbound in matching_outbounds[:2]:
-              token = outbound.get("departure_token")
-              if not token:
-                  print("[WARN] Matching outbound has no departure_token.")
-                  continue
-
-              return_params = dict(base_params)
-              return_params["departure_token"] = token
-              return_data = api_request(return_params)
-              return_options = get_options(return_data)
-
-              matching_returns = [
-                  opt for opt in return_options
-                  if isinstance(opt.get("price"), (int, float))
-                  and matches_segments(opt, cfg["return"])
-              ]
-
-              if matching_returns:
-                  for ret_opt in matching_returns:
-                      print("[MATCH RETURN] " + describe_option(ret_opt))
-                      matched_return_prices.append(int(round(ret_opt["price"])))
-                  break
-              else:
-                  show_candidates("Return flights for matching outbound", return_options)
-
-          if not matched_return_prices:
-              raise RuntimeError("Outbound flight found, but exact return flight was not found.")
-
-          return min(matched_return_prices)
-
-      # Load existing prices.json to preserve previous_price_gbp for delta pills
-      existing_flights = {}
-      if os.path.exists(PRICES_FILE):
-          try:
-              with open(PRICES_FILE, "r", encoding="utf-8") as file:
-                  saved = json.load(file)
-              if isinstance(saved, dict):
-                  existing_flights = saved.get("flights", {})
-          except Exception as exc:
-              print(f"[WARN] Could not read {PRICES_FILE}: {exc}")
-
-      updated_flights = {}
-      success_count = 0
-
-      for key, cfg in QUERIES.items():
-          old_entry = existing_flights.get(key) or {}
-          previous_price = old_entry.get("price_gbp", FALLBACKS[key])
-          print(f"\n[SEARCH] Starting {key}")
-
-          try:
-              match_source = "exact_selected_flights"
               try:
-                  new_price = fetch_direct_selected_flights(cfg)
-              except Exception as direct_exc:
-                  print(f"[INFO] Direct lookup fallback for {key}: {direct_exc}")
-                  match_source = "exact_search_fallback"
-                  new_price = fetch_via_search_fallback(cfg)
+                  with urllib.request.urlopen(request, timeout=90) as response:
+                      data = json.loads(response.read().decode("utf-8"))
+              except urllib.error.HTTPError as err:
+                  body = err.read().decode("utf-8", errors="replace")
+                  detail = body[:300]
+                  try:
+                      parsed_err = json.loads(body)
+                      if parsed_err.get("error"):
+                          detail = parsed_err["error"]
+                  except Exception:
+                      pass
+                  raise RuntimeError(f"HTTP {err.code}: {detail}") from err
 
-              updated_flights[key] = {
-                  "price_gbp": new_price,
-                  "previous_price_gbp": int(round(previous_price)),
-                  "match": match_source,
-                  "status": "live",
+              if data.get("error"):
+                  raise RuntimeError(data["error"])
+
+              status = (data.get("search_metadata") or {}).get("status")
+              if status and status.lower() != "success":
+                  raise RuntimeError(f"SerpApi status: {status}")
+
+              return data
+
+          def get_options(data):
+              return (data.get("best_flights") or []) + (data.get("other_flights") or [])
+
+          def matches_segments(option, expected):
+              actual = option.get("flights") or []
+              if len(actual) != len(expected):
+                  return False
+
+              for actual_leg, target in zip(actual, expected):
+                  flight_number, dep_id, arr_id, date = target
+                  departure = actual_leg.get("departure_airport") or {}
+                  arrival = actual_leg.get("arrival_airport") or {}
+
+                  actual_number = normalise(actual_leg.get("flight_number"))
+                  actual_departure = str(departure.get("id") or "").upper()
+                  actual_arrival = str(arrival.get("id") or "").upper()
+                  actual_date = str(departure.get("time") or "")[:10]
+
+                  if actual_number != normalise(flight_number):
+                      return False
+                  if actual_departure != dep_id:
+                      return False
+                  if actual_arrival != arr_id:
+                      return False
+                  if actual_date != date:
+                      return False
+
+              return True
+
+          def describe_option(option):
+              legs = []
+              for leg in option.get("flights") or []:
+                  departure = leg.get("departure_airport") or {}
+                  arrival = leg.get("arrival_airport") or {}
+                  legs.append(
+                      f"{leg.get('flight_number', '?')} "
+                      f"{departure.get('id', '?')}>{arrival.get('id', '?')} "
+                      f"{str(departure.get('time', ''))[:16]}"
+                  )
+              price = option.get("price", "no price")
+              return f"£{price}: " + " / ".join(legs)
+
+          def show_candidates(label, options):
+              print(f"[DEBUG] {label}: {len(options)} options")
+              for option in options[:12]:
+                  print("[DEBUG] " + describe_option(option))
+
+          def extract_booking_price(data):
+              """Extract lowest valid GBP price from Google Flights booking_options."""
+              booking_options = data.get("booking_options") or []
+              candidates = []
+
+              for opt in booking_options:
+                  if not isinstance(opt, dict):
+                      continue
+
+                  together = opt.get("together")
+                  if isinstance(together, dict) and isinstance(together.get("price"), (int, float)):
+                      price = int(round(together["price"]))
+                      seller = together.get("book_with") or "Unknown"
+                      title = together.get("option_title") or ""
+                      is_airline = bool(together.get("airline"))
+                      candidates.append((price, seller, is_airline, title))
+                      continue
+
+                  departing = opt.get("departing")
+                  returning = opt.get("returning")
+                  if (
+                      isinstance(departing, dict)
+                      and isinstance(returning, dict)
+                      and isinstance(departing.get("price"), (int, float))
+                      and isinstance(returning.get("price"), (int, float))
+                  ):
+                      price = int(round(departing["price"] + returning["price"]))
+                      seller = f"{departing.get('book_with', '?')} + {returning.get('book_with', '?')}"
+                      candidates.append((price, seller, False, "separate_tickets"))
+
+              if not candidates:
+                  return None
+
+              candidates.sort(key=lambda item: item[0])
+              for price, seller, is_airline, title in candidates[:6]:
+                  kind = "airline" if is_airline else "partner"
+                  suffix = f" [{title}]" if title else ""
+                  print(f"[BOOKING] £{price} · {seller} ({kind}){suffix}")
+
+              return candidates[0][0]
+
+          def fetch_direct_selected_flights(cfg):
+              """
+              Single-call lookup via SerpApi's selected_flights_json.
+              Prices both one-way and round-trip exact itineraries in 1 API call.
+              """
+              payload = {
+                  "outbound": [
+                      {
+                          "flight_number": fn,
+                          "departure_id": dep,
+                          "arrival_id": arr,
+                          "date": date,
+                      }
+                      for fn, dep, arr, date in cfg["outbound"]
+                  ]
               }
-              success_count += 1
-              print(f"[OK] {key}: £{new_price} (previously £{previous_price}) [{match_source}]")
+              if cfg["type"] == "1":
+                  payload["return"] = [
+                      {
+                          "flight_number": fn,
+                          "departure_id": dep,
+                          "arrival_id": arr,
+                          "date": date,
+                      }
+                      for fn, dep, arr, date in cfg["return"]
+                  ]
 
-          except Exception as exc:
-              print(f"[WARN] {key} failed: {exc}")
-              updated_flights[key] = {
-                  "price_gbp": int(round(previous_price)),
-                  "previous_price_gbp": old_entry.get(
-                      "previous_price_gbp",
-                      int(round(previous_price)),
-                  ),
-                  "match": "kept_previous",
-                  "status": "error",
-                  "error": str(exc)[:300],
+              data = api_request({
+                  "type": cfg["type"],
+                  "selected_flights_json": json.dumps(payload, separators=(",", ":")),
+              })
+
+              price = extract_booking_price(data)
+              if price is None:
+                  raise RuntimeError("No priced booking_options returned for selected_flights_json")
+
+              return price
+
+          def fetch_via_search_fallback(cfg):
+              """
+              Fallback standard Google Flights search.
+              For round-trips, passes full route/date params alongside departure_token
+              (required by SerpApi) and reads the matched return option's actual total price.
+              """
+              base_params = {
+                  "type": cfg["type"],
+                  "departure_id": cfg["departure_id"],
+                  "arrival_id": cfg["arrival_id"],
+                  "outbound_date": cfg["outbound_date"],
+                  "deep_search": "true",
               }
+              if "return_date" in cfg:
+                  base_params["return_date"] = cfg["return_date"]
 
-      if success_count == 0:
-          raise SystemExit(
-              "ERROR: No exact flight matches found. Existing prices.json was not overwritten."
-          )
+              data = api_request(base_params)
+              outbound_options = get_options(data)
 
-      now_utc = datetime.datetime.now(datetime.timezone.utc)
-      payload = {
-          "updated_at": now_utc.strftime("%d %b %Y · %H:%M UTC"),
-          "flights": updated_flights,
-      }
+              matching_outbounds = [
+                  opt for opt in outbound_options
+                  if matches_segments(opt, cfg["outbound"])
+              ]
 
-      with open(PRICES_FILE, "w", encoding="utf-8") as file:
-          json.dump(payload, file, indent=2, ensure_ascii=False)
-          file.write("\n")
+              if not matching_outbounds:
+                  show_candidates("Available outbound flights", outbound_options)
+                  raise RuntimeError("Exact outbound itinerary not found in fallback search.")
 
-      print(f"\n[DONE] Updated {PRICES_FILE}: {payload['updated_at']}")
-      print(f"[DONE] Exact matches: {success_count}/4")
-      PY
+              if cfg["type"] == "2":
+                  priced = [
+                      opt for opt in matching_outbounds
+                      if isinstance(opt.get("price"), (int, float))
+                  ]
+                  if not priced:
+                      show_candidates("Matched outbound without price", matching_outbounds)
+                      raise RuntimeError("Matched one-way flight had no price.")
+                  for opt in priced:
+                      print("[MATCH] " + describe_option(opt))
+                  best = min(priced, key=lambda o: o["price"])
+                  return int(round(best["price"]))
 
-  # 3. Sync with latest main, then commit and push prices.json
-  - name: Commit and push updated prices.json
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              # Round-trip: fetch return legs using departure_token + full route/date params
+              matched_return_prices = []
+              for outbound in matching_outbounds[:2]:
+                  token = outbound.get("departure_token")
+                  if not token:
+                      print("[WARN] Matching outbound has no departure_token.")
+                      continue
 
-      cp prices.json /tmp/prices.json
-      git fetch origin main
-      git checkout -B main origin/main
-      mv /tmp/prices.json prices.json
+                  return_params = dict(base_params)
+                  return_params["departure_token"] = token
+                  return_data = api_request(return_params)
+                  return_options = get_options(return_data)
 
-      git add prices.json
-      if git diff --cached --quiet; then
-        echo "No price changes to commit."
-      else
-        git commit -m "chore: update daily flight prices"
-        git push origin HEAD:main
-      fi
+                  matching_returns = [
+                      opt for opt in return_options
+                      if isinstance(opt.get("price"), (int, float))
+                      and matches_segments(opt, cfg["return"])
+                  ]
+
+                  if matching_returns:
+                      for ret_opt in matching_returns:
+                          print("[MATCH RETURN] " + describe_option(ret_opt))
+                          matched_return_prices.append(int(round(ret_opt["price"])))
+                      break
+                  else:
+                      show_candidates("Return flights for matching outbound", return_options)
+
+              if not matched_return_prices:
+                  raise RuntimeError("Outbound flight found, but exact return flight was not found.")
+
+              return min(matched_return_prices)
+
+          # Load existing prices.json to preserve previous_price_gbp for delta pills
+          existing_flights = {}
+          if os.path.exists(PRICES_FILE):
+              try:
+                  with open(PRICES_FILE, "r", encoding="utf-8") as file:
+                      saved = json.load(file)
+                  if isinstance(saved, dict):
+                      existing_flights = saved.get("flights", {})
+              except Exception as exc:
+                  print(f"[WARN] Could not read {PRICES_FILE}: {exc}")
+
+          updated_flights = {}
+          success_count = 0
+
+          for key, cfg in QUERIES.items():
+              old_entry = existing_flights.get(key) or {}
+              previous_price = old_entry.get("price_gbp", FALLBACKS[key])
+              print(f"\n[SEARCH] Starting {key}")
+
+              try:
+                  match_source = "exact_selected_flights"
+                  try:
+                      new_price = fetch_direct_selected_flights(cfg)
+                  except Exception as direct_exc:
+                      print(f"[INFO] Direct lookup fallback for {key}: {direct_exc}")
+                      match_source = "exact_search_fallback"
+                      new_price = fetch_via_search_fallback(cfg)
+
+                  updated_flights[key] = {
+                      "price_gbp": new_price,
+                      "previous_price_gbp": int(round(previous_price)),
+                      "match": match_source,
+                      "status": "live",
+                  }
+                  success_count += 1
+                  print(f"[OK] {key}: £{new_price} (previously £{previous_price}) [{match_source}]")
+
+              except Exception as exc:
+                  print(f"[WARN] {key} failed: {exc}")
+                  updated_flights[key] = {
+                      "price_gbp": int(round(previous_price)),
+                      "previous_price_gbp": old_entry.get(
+                          "previous_price_gbp",
+                          int(round(previous_price)),
+                      ),
+                      "match": "kept_previous",
+                      "status": "error",
+                      "error": str(exc)[:300],
+                  }
+
+          if success_count == 0:
+              raise SystemExit(
+                  "ERROR: No exact flight matches found. Existing prices.json was not overwritten."
+              )
+
+          now_utc = datetime.datetime.now(datetime.timezone.utc)
+          payload = {
+              "updated_at": now_utc.strftime("%d %b %Y · %H:%M UTC"),
+              "flights": updated_flights,
+          }
+
+          with open(PRICES_FILE, "w", encoding="utf-8") as file:
+              json.dump(payload, file, indent=2, ensure_ascii=False)
+              file.write("\n")
+
+          print(f"\n[DONE] Updated {PRICES_FILE}: {payload['updated_at']}")
+          print(f"[DONE] Exact matches: {success_count}/4")
+          PY
+
+      # 3. Sync with latest main, then commit and push prices.json
+      - name: Commit and push updated prices.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          cp prices.json /tmp/prices.json
+          git fetch origin main
+          git checkout -B main origin/main
+          mv /tmp/prices.json prices.json
+
+          git add prices.json
+          if git diff --cached --quiet; then
+            echo "No price changes to commit."
+          else
+            git commit -m "chore: update daily flight prices"
+            git push origin HEAD:main
+          fi
