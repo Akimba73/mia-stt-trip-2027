@@ -2,11 +2,7 @@ name: Update Flight Prices (00:00 UTC)
 
 on:
 schedule:
-# Runs every day at 00:00 UTC
 - cron: '0 0 * * *'
-
-Allows you to run a test update manually from the Actions tab
-
 workflow_dispatch:
 
 permissions:
@@ -15,10 +11,9 @@ contents: write
 jobs:
 update-prices:
 runs-on: ubuntu-latest
-
 steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+- name: Checkout repository
+uses: actions/checkout@v4
 
   - name: Fetch latest Google Flights prices via SerpApi
     env:
@@ -37,7 +32,6 @@ steps:
 
       PRICES_FILE = "prices.json"
 
-      # Load existing prices.json if present so we can preserve previous prices & calculate deltas
       existing = {}
       if os.path.exists(PRICES_FILE):
           try:
@@ -46,7 +40,6 @@ steps:
           except Exception as exc:
               print(f"Warning: could not read existing {PRICES_FILE}: {exc}")
 
-      # Fallback defaults matching index.html
       FALLBACKS = {
           "mia_stt": 144,
           "stt_lhr": 266,
@@ -54,15 +47,14 @@ steps:
           "tory_mia_stt": 351,
       }
 
-      # The 4 tracked routes (4 API calls/day = ~120/month, well within SerpApi's 250/month free tier)
       QUERIES = {
           "mia_stt": {
               "params": {
                   "departure_id": "MIA",
                   "arrival_id": "STT",
                   "outbound_date": "2027-05-10",
-                  "type": "2",   # One-way
-                  "stops": "1",  # Nonstop only
+                  "type": "2",
+                  "stops": "1",
               },
               "match_flights": ["AA2969"],
               "preferred_airlines": ["American"],
@@ -72,8 +64,8 @@ steps:
                   "departure_id": "STT",
                   "arrival_id": "LHR",
                   "outbound_date": "2027-05-18",
-                  "type": "2",   # One-way
-                  "stops": "2",  # 1 stop or fewer
+                  "type": "2",
+                  "stops": "2",
               },
               "match_flights": ["AA2969", "BA208"],
               "preferred_airlines": ["American", "British Airways"],
@@ -84,8 +76,8 @@ steps:
                   "arrival_id": "MIA",
                   "outbound_date": "2027-05-07",
                   "return_date": "2027-05-18",
-                  "type": "1",   # Round-trip
-                  "stops": "1",  # Nonstop only
+                  "type": "1",
+                  "stops": "1",
               },
               "match_flights": ["AA3013"],
               "preferred_airlines": ["American"],
@@ -96,8 +88,8 @@ steps:
                   "arrival_id": "STT",
                   "outbound_date": "2027-05-10",
                   "return_date": "2027-05-18",
-                  "type": "1",   # Round-trip
-                  "stops": "1",  # Nonstop only
+                  "type": "1",
+                  "stops": "1",
               },
               "match_flights": ["AA2969"],
               "preferred_airlines": ["American"],
@@ -127,7 +119,6 @@ steps:
           if not valid:
               return None, "no_results"
 
-          # 1. Exact match on all target flight numbers
           targets = [norm_fnum(fn) for fn in match_flights]
           exact = []
           for opt in valid:
@@ -138,7 +129,6 @@ steps:
               best = min(exact, key=lambda o: o["price"])
               return int(round(best["price"])), f"exact({','.join(targets)})"
 
-          # 2. Fallback: preferred airline (AA / BA)
           pref = []
           for opt in valid:
               airlines = " ".join(str(leg.get("airline") or "") for leg in (opt.get("flights") or []))
@@ -148,7 +138,6 @@ steps:
               best = min(pref, key=lambda o: o["price"])
               return int(round(best["price"])), "preferred_airline"
 
-          # 3. Fallback: cheapest matching route/stops option
           best = min(valid, key=lambda o: o["price"])
           return int(round(best["price"])), "cheapest_overall"
 
