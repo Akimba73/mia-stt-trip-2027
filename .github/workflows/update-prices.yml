@@ -18,9 +18,11 @@ runs-on: ubuntu-latest
 timeout-minutes: 10
 
 steps:
-  # 1. Download the repository
+  # 1. Always checkout the latest tip of main
   - name: Checkout repository
     uses: actions/checkout@v4
+    with:
+      ref: main
 
   # 2. Fetch and validate all four flight prices
   - name: Fetch latest Google Flights prices via SerpApi
@@ -412,15 +414,21 @@ steps:
       print(f"[DONE] Exact matches: {success_count}/4")
       PY
 
-  # 3. Commit and push the new prices.json to GitHub
+  # 3. Sync with latest main, then commit and push prices.json
   - name: Commit and push updated prices.json
     run: |
       git config user.name "github-actions[bot]"
       git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      cp prices.json /tmp/prices.json
+      git fetch origin main
+      git checkout -B main origin/main
+      mv /tmp/prices.json prices.json
+
       git add prices.json
       if git diff --cached --quiet; then
         echo "No price changes to commit."
       else
         git commit -m "chore: update daily flight prices"
-        git push origin "HEAD:${GITHUB_REF_NAME}"
+        git push origin HEAD:main
       fi
