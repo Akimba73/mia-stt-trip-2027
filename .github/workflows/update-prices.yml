@@ -1,0 +1,214 @@
+name: Update Flight Prices (00:00 UTC)
+
+on:
+schedule:
+# Runs every day at 00:00 UTC
+- cron: '0 0 * * *'
+
+Allows you to run a test update manually from the Actions tab
+
+workflow_dispatch:
+
+permissions:
+contents: write
+
+jobs:
+update-prices:
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
+
+  - name: Fetch latest Google Flights prices via SerpApi
+    env:
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+    run: |
+      python3 - << 'EOF'
+      import datetime
+      import json
+      import os
+      import urllib.parse
+      import urllib.request
+
+      API_KEY = os.environ.get("SERPAPI_KEY", "").strip()
+      if not API_KEY:
+          raise SystemExit("ERROR: SERPAPI_KEY secret is missing. Add it in Settings -> Secrets and variables -> Actions.")
+
+      PRICES_FILE = "prices.json"
+
+      # Load existing prices.json if present so we can preserve previous prices & calculate deltas
+      existing = {}
+      if os.path.exists(PRICES_FILE):
+          try:
+              with open(PRICES_FILE, "r", encoding="utf-8") as f:
+                  existing = json.load(f).get("flights", {})
+          except Exception as exc:
+              print(f"Warning: could not read existing {PRICES_FILE}: {exc}")
+
+      # Fallback defaults matching index.html
+      FALLBACKS = {
+          "mia_stt": 144,
+          "stt_lhr": 266,
+          "tory_lax_mia": 237,
+          "tory_mia_stt": 351,
+      }
+
+      # The 4 tracked routes (4 API calls/day = ~120/month, well within SerpApi's 250/month free tier)
+      QUERIES = {
+          "mia_stt": {
+              "params": {
+                  "departure_id": "MIA",
+                  "arrival_id": "STT",
+                  "outbound_date": "2027-05-10",
+                  "type": "2",   # One-way
+                  "stops": "1",  # Nonstop only
+              },
+              "match_flights": ["AA2969"],
+              "preferred_airlines": ["American"],
+          },
+          "stt_lhr": {
+              "params": {
+                  "departure_id": "STT",
+                  "arrival_id": "LHR",
+                  "outbound_date": "2027-05-18",
+                  "type": "2",   # One-way
+                  "stops": "2",  # 1 stop or fewer
+              },
+              "match_flights": ["AA2969", "BA208"],
+              "preferred_airlines": ["American", "British Airways"],
+          },
+          "tory_lax_mia": {
+              "params": {
+                  "departure_id": "LAX",
+                  "arrival_id": "MIA",
+                  "outbound_date": "2027-05-07",
+                  "return_date": "2027-05-18",
+                  "type": "1",   # Round-trip
+                  "stops": "1",  # Nonstop only
+              },
+              "match_flights": ["AA3013"],
+              "preferred_airlines": ["American"],
+          },
+          "tory_mia_stt": {
+              "params": {
+                  "departure_id": "MIA",
+                  "arrival_id": "STT",
+                  "outbound_date": "2027-05-10",
+                  "return_date": "2027-05-18",
+                  "type": "1",   # Round-trip
+                  "stops": "1",  # Nonstop only
+              },
+              "match_flights": ["AA2969"],
+              "preferred_airlines": ["American"],
+          },
+      }
+
+      def norm_fnum(raw):
+          return "".join(str(raw or "").upper().split())
+
+      def fetch_serpapi(extra_params):
+          params = {
+              "engine": "google_flights",
+              "currency": "GBP",
+              "gl": "uk",
+              "hl": "en",
+              "api_key": API_KEY,
+              **extra_params,
+          }
+          url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(params)
+          req = urllib.request.Request(url, headers={"User-Agent": "TripTrackerBot/1.0"})
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              return json.loads(resp.read().decode("utf-8"))
+
+      def pick_best_price(data, match_flights, preferred_airlines):
+          options = (data.get("best_flights") or []) + (data.get("other_flights") or [])
+          valid = [o for o in options if isinstance(o.get("price"), (int, float))]
+          if not valid:
+              return None, "no_results"
+
+          # 1. Exact match on all target flight numbers
+          targets = [norm_fnum(fn) for fn in match_flights]
+          exact = []
+          for opt in valid:
+              legs = [norm_fnum(leg.get("flight_number")) for leg in (opt.get("flights") or [])]
+              if all(t in legs for t in targets):
+                  exact.append(opt)
+          if exact:
+              best = min(exact, key=lambda o: o["price"])
+              return int(round(best["price"])), f"exact({','.join(targets)})"
+
+          # 2. Fallback: preferred airline (AA / BA)
+          pref = []
+          for opt in valid:
+              airlines = " ".join(str(leg.get("airline") or "") for leg in (opt.get("flights") or []))
+              if any(p.lower() in airlines.lower() for p in preferred_airlines):
+                  pref.append(opt)
+          if pref:
+              best = min(pref, key=lambda o: o["price"])
+              return int(round(best["price"])), "preferred_airline"
+
+          # 3. Fallback: cheapest matching route/stops option
+          best = min(valid, key=lambda o: o["price"])
+          return int(round(best["price"])), "cheapest_overall"
+
+      updated_flights = {}
+      any_live = False
+
+      for key, cfg in QUERIES.items():
+          prev_entry = existing.get(key) or {}
+          prev_price = prev_entry.get("price_gbp", FALLBACKS[key])
+
+          try:
+              data = fetch_serpapi(cfg["params"])
+              if data.get("error"):
+                  raise RuntimeError(data["error"])
+
+              new_price, match_type = pick_best_price(
+                  data, cfg["match_flights"], cfg["preferred_airlines"]
+              )
+              if new_price is None:
+                  raise RuntimeError("No priced flights returned")
+
+              any_live = True
+              updated_flights[key] = {
+                  "price_gbp": new_price,
+                  "previous_price_gbp": prev_price,
+                  "match": match_type,
+              }
+              print(f"[OK] {key}: £{new_price} (was £{prev_price}) [{match_type}]")
+          except Exception as exc:
+              print(f"[WARN] {key} failed ({exc}); keeping previous price £{prev_price}")
+              updated_flights[key] = {
+                  "price_gbp": prev_price,
+                  "previous_price_gbp": prev_entry.get("previous_price_gbp", prev_price),
+                  "match": "kept_previous",
+              }
+
+      if not any_live:
+          raise SystemExit("ERROR: All 4 flight lookups failed. Check your SERPAPI_KEY or quota.")
+
+      now_utc = datetime.datetime.now(datetime.timezone.utc)
+      payload = {
+          "updated_at": now_utc.strftime("%d %b %Y · %H:%M UTC"),
+          "flights": updated_flights,
+      }
+
+      with open(PRICES_FILE, "w", encoding="utf-8") as f:
+          json.dump(payload, f, indent=2)
+          f.write("\n")
+
+      print(f"Wrote {PRICES_FILE} at {payload['updated_at']}")
+      EOF
+
+  - name: Commit and push updated prices.json
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      git add prices.json
+      if git diff --cached --quiet; then
+        echo "No price changes to commit."
+      else
+        git commit -m "chore: update daily flight prices"
+        git push
+      fi
