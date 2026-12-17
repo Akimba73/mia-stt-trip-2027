@@ -1,28 +1,28 @@
 {
-  "updated_at": "16 Dec 2026 · 11:05 UTC",
+  "updated_at": "17 Dec 2026 · 04:45 UTC",
   "flights": {
     "mia_stt": {
-      "price_gbp": 146,
+      "price_gbp": 147,
       "previous_price_gbp": 146,
-      "match": "exact_selected_flights",
+      "match": "exact_search_fallback",
       "status": "live"
     },
     "stt_lhr": {
       "price_gbp": 282,
-      "previous_price_gbp": 280,
+      "previous_price_gbp": 282,
       "match": "exact_selected_flights",
       "status": "live"
     },
     "tory_lax_mia": {
-      "price_gbp": 240,
-      "previous_price_gbp": 239,
+      "price_gbp": 421,
+      "previous_price_gbp": 240,
       "match": "exact_selected_flights",
       "status": "live"
     },
     "tory_mia_stt": {
       "price_gbp": 362,
-      "previous_price_gbp": 353,
-      "match": "exact_selected_flights",
+      "previous_price_gbp": 362,
+      "match": "exact_search_fallback",
       "status": "live"
     }
   }
