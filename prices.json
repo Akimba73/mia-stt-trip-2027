@@ -1,8 +1,8 @@
 {
-  "updated_at": "21 Dec 2026 · 04:05 UTC",
+  "updated_at": "22 Dec 2026 · 05:40 UTC",
   "flights": {
     "mia_stt": {
-      "price_gbp": 143,
+      "price_gbp": 145,
       "previous_price_gbp": 143,
       "match": "exact_selected_flights",
       "status": "live"
@@ -20,7 +20,7 @@
       "status": "live"
     },
     "tory_mia_stt": {
-      "price_gbp": 355,
+      "price_gbp": 352,
       "previous_price_gbp": 355,
       "match": "exact_selected_flights",
       "status": "live"
